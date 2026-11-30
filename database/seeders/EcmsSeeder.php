@@ -20,11 +20,7 @@ class EcmsSeeder extends Seeder
 {
     public function run(): void
     {
-        // The per-section seeders truncate before re-inserting so the seeder
-        // stays re-runnable. MySQL refuses to TRUNCATE a table referenced by
-        // a foreign key (staff_members <- education_histories), unlike
-        // SQLite where Laravel compiles truncate to a plain DELETE — so FK
-        // checks are lifted for the duration of the seed.
+        
         Schema::withoutForeignKeyConstraints(function () {
             $this->seedAdmin();
             $this->seedSiteSettings();
