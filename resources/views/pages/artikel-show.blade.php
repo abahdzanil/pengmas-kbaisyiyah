@@ -19,7 +19,7 @@
   <div class="max-w-3xl mx-auto px-6 lg:px-8">
     <div class="aspect-video bg-forest-100 border border-forest-200 flex flex-col items-center justify-center gap-2 text-center px-6 mb-10">
       @if ($article->cover_image)
-        <img src="{{ Storage::url($article->cover_image) }}" alt="{{ $article->title }}" class="w-full h-full object-cover">
+        <img src="{{ asset('storage/'.$article->cover_image) }}" alt="{{ $article->title }}" class="w-full h-full object-cover">
       @else
         <x-icon name="camera" :size="26" stroke="#2f5d40" />
         <p class="text-xs font-semibold text-forest-700">{{ $article->title }}</p>
@@ -49,7 +49,7 @@
         <a href="{{ route('artikel.show', $item) }}" class="group border border-sand-300 bg-white flex flex-col">
           <div class="aspect-video {{ $i % 2 === 0 ? 'bg-forest-100 border-b border-forest-200' : 'bg-sand-200 border-b border-sand-300' }} flex items-center justify-center">
             @if ($item->cover_image)
-              <img src="{{ Storage::url($item->cover_image) }}" alt="{{ $item->title }}" class="w-full h-full object-cover">
+              <img src="{{ asset('storage/'.$item->cover_image) }}" alt="{{ $item->title }}" class="w-full h-full object-cover">
             @else
               <x-icon name="camera" :size="20" :stroke="$i % 2 === 0 ? '#2f5d40' : '#9c7838'" />
             @endif

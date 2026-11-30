@@ -159,6 +159,40 @@ are served from `storage/app/public` via the `public/storage` symlink
   enough to blunt scripted abuse).
 - **Mass assignment**: every model declares `#[Fillable([...])]` explicitly.
 
+## Email (SMTP) — notifikasi formulir Contact Us
+
+Submitting the public Contact Us form stores the message (visible under
+"Pesan Masuk") *and* emails the school. The recipient is the address in
+site_settings, editable under "Kelola Contact" — not a hardcoded value —
+and Reply-To is set to the visitor, so replying from the inbox reaches
+them directly.
+
+Fill these in `.env`, then set `MAIL_MAILER=smtp`:
+
+```
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.gmail.com     # provider's SMTP host
+MAIL_PORT=587
+MAIL_USERNAME=alamat-pengirim@gmail.com
+MAIL_PASSWORD=app-password   # Gmail: an App Password, not the account password
+MAIL_FROM_ADDRESS="alamat-pengirim@gmail.com"   # Gmail requires this to match MAIL_USERNAME
+```
+
+`MAIL_MAILER=log` (the default while credentials are unset) writes the
+rendered email to `storage/logs/laravel.log` instead of sending — useful
+for checking the template without a real mailbox.
+
+A transport failure (wrong credentials, provider down) is caught and
+logged: the message is still saved and the visitor still gets the success
+message, because the enquiry is already safe in the database and a
+mail problem isn't something they can act on. Check
+`storage/logs/laravel.log` for "Gagal mengirim notifikasi pesan kontak"
+if mail silently isn't arriving.
+
+Note for tests: `Mail::fake()` does not render the mail template, so a
+broken mail view passes the suite. Verify the rendered output through the
+`log` mailer when changing `resources/views/mail/`.
+
 ## Default admin account
 
 Seeded by `EcmsSeeder`:
@@ -185,6 +219,60 @@ it also handles.) There is no frontend build step — Tailwind and Google
 Fonts are loaded from a CDN (see `resources/views/partials/head-assets.blade.php`),
 and `public/js/app.js` / `public/js/admin.js` are served as plain static
 files.
+
+## Deploying to shared hosting
+
+`.env` is not in the repo, so the server gets a fresh one — copy
+`.env.example` and fill it in. The values that actually matter:
+
+```
+APP_ENV=production
+APP_DEBUG=false          # leaving this true shows raw SQL + file paths to visitors
+APP_URL=https://your-domain
+APP_KEY=                 # php artisan key:generate
+
+DB_CONNECTION=mysql      # NOT sqlite
+DB_HOST=127.0.0.1        # or whatever the panel shows
+DB_DATABASE=u123456_kb_aisyiyah
+DB_USERNAME=u123456_user
+DB_PASSWORD=...
+
+CACHE_STORE=file
+SESSION_DRIVER=file
+```
+
+Then:
+
+```bash
+php artisan key:generate      # only if APP_KEY is empty
+php artisan migrate --force
+php artisan storage:link      # uploads 404 without it
+php artisan config:clear      # or config:cache, if you cache config
+```
+
+### "database is locked" / content won't save
+
+Symptom: `SQLSTATE[HY000]: General error: 5 database is locked
+(Connection: sqlite, Database: u123456_kb_aisyiyah)` while saving admin
+content.
+
+Read the two clues together: the connection says **sqlite** while the
+database name is a **MySQL** one. With `DB_CONNECTION=sqlite`, Laravel
+treats `DB_DATABASE` as a *file path*, so it quietly creates a stray
+SQLite file with that name and writes everything there instead of the
+MySQL database — which is also why saved content never shows up.
+
+The lock itself comes from `CACHE_STORE=database` and
+`SESSION_DRIVER=database`: SQLite allows one writer at a time, and on
+shared hosting several PHP processes write sessions and cache on every
+request. Admin content saves hit the cache table too, because
+`SectionContent::forSection()` caches per section and invalidates on
+write.
+
+Fix: set `DB_CONNECTION=mysql` with real credentials, move cache and
+session to `file`, then `php artisan config:clear`. If the stray SQLite
+file was created under `database/`, delete it — nothing of value is in
+it, but leave it and it's easy to mistake for the real database later.
 
 ## Testing
 

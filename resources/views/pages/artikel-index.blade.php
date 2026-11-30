@@ -19,7 +19,7 @@
       <a href="{{ route('artikel.show', $highlighted) }}" class="group grid lg:grid-cols-12 gap-0 border border-sand-300 bg-white mb-12">
         <div class="lg:col-span-6 aspect-video lg:aspect-auto bg-forest-100 border-b lg:border-b-0 lg:border-r border-forest-200 flex flex-col items-center justify-center gap-2 text-center px-6">
           @if ($highlighted->cover_image)
-            <img src="{{ Storage::url($highlighted->cover_image) }}" alt="{{ $highlighted->title }}" class="w-full h-full object-cover">
+            <img src="{{ asset('storage/'.$highlighted->cover_image) }}" alt="{{ $highlighted->title }}" class="w-full h-full object-cover">
           @else
             <x-icon name="camera" :size="26" stroke="#2f5d40" />
             <p class="text-xs font-semibold text-forest-700">{{ $highlighted->title }}</p>
@@ -43,7 +43,7 @@
         <a href="{{ route('artikel.show', $article) }}" class="group border border-sand-300 bg-white flex flex-col">
           <div class="aspect-video {{ $i % 2 === 0 ? 'bg-forest-100 border-b border-forest-200' : 'bg-sand-200 border-b border-sand-300' }} flex flex-col items-center justify-center gap-2 text-center px-4">
             @if ($article->cover_image)
-              <img src="{{ Storage::url($article->cover_image) }}" alt="{{ $article->title }}" class="w-full h-full object-cover">
+              <img src="{{ asset('storage/'.$article->cover_image) }}" alt="{{ $article->title }}" class="w-full h-full object-cover">
             @else
               <x-icon name="camera" :size="20" :stroke="$i % 2 === 0 ? '#2f5d40' : '#9c7838'" />
             @endif

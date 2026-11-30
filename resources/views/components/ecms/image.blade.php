@@ -5,7 +5,7 @@
     $path = ecms("{$section}.{$key}");
 @endphp
 @if ($path)
-    <img src="{{ Storage::url($path) }}" alt="{{ $alt }}" {{ $attributes }}>
+    <img src="{{ asset('storage/'.$path) }}" alt="{{ $alt }}" {{ $attributes }}>
 @else
     {{ $slot }}
 @endif

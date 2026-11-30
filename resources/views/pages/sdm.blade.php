@@ -21,7 +21,7 @@
       @foreach ($staff as $i => $member)
         <a href="{{ route('about.sdm.show', $member) }}" class="group border border-sand-300 bg-white p-7 text-center hover:border-forest-600 transition-colors">
           @if ($member->photo_path)
-            <img src="{{ Storage::url($member->photo_path) }}" alt="{{ $member->name }}" class="w-16 h-16 rounded-full object-cover mx-auto mb-4">
+            <img src="{{ asset('storage/'.$member->photo_path) }}" alt="{{ $member->name }}" class="w-16 h-16 rounded-full object-cover mx-auto mb-4">
           @else
             <div class="w-16 h-16 rounded-full {{ $i % 2 === 0 ? 'bg-forest-100 border border-forest-200 text-forest-700' : 'bg-sand-200 border border-sand-300 text-sand-700' }} mx-auto mb-4 flex items-center justify-center font-bold">
               {{ $member->initials }}

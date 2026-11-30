@@ -6,6 +6,7 @@ use App\Models\Article;
 use App\Models\ContactMessage;
 use App\Models\EducationHistory;
 use App\Models\Feature;
+use App\Models\GalleryCategory;
 use App\Models\Photo;
 use App\Models\StaffMember;
 use Database\Seeders\EcmsSeeder;
@@ -87,10 +88,45 @@ class PublicPagesTest extends TestCase
 
     public function test_draft_photo_is_hidden_from_gallery_page(): void
     {
-        $draft = Photo::query()->first();
-        $draft->update(['status' => 'draft', 'caption' => 'Foto Rahasia Draft']);
+        Photo::factory()->create([
+            'status' => 'draft',
+            'caption' => 'Foto Rahasia Draft',
+            'image_path' => 'ecms/image_path/draft.png',
+        ]);
 
         $this->get('/gallery')->assertDontSee('Foto Rahasia Draft');
+    }
+
+    public function test_gallery_photo_opens_in_a_lightbox(): void
+    {
+        $photo = Photo::factory()->create([
+            'status' => 'published',
+            'caption' => 'Kegiatan Mengaji Pagi',
+            'image_path' => 'ecms/image_path/mengaji.png',
+        ]);
+
+        $response = $this->get('/gallery');
+
+        $response->assertOk();
+        // Substring, not an exact prefix: image URLs are absolute (asset()),
+        // and the host depends on the request.
+        $response->assertSee('data-lightbox-src="'.asset('storage/'.$photo->image_path).'"', false);
+        $response->assertSee('data-lightbox-caption="Kegiatan Mengaji Pagi"', false);
+        $response->assertSee('id="galleryLightbox"', false);
+    }
+
+    public function test_a_photo_without_an_image_is_not_rendered(): void
+    {
+        // Placeholder rows (caption but no upload) used to render as empty
+        // boxes on the public page; they're filtered out at the query now.
+        Photo::factory()->create([
+            'status' => 'published',
+            'caption' => 'Placeholder Tanpa Gambar',
+            'image_path' => null,
+        ]);
+
+        $this->get('/gallery')->assertDontSee('Placeholder Tanpa Gambar');
+        $this->get('/')->assertDontSee('Placeholder Tanpa Gambar');
     }
 
     public function test_draft_feature_is_hidden_from_home_page(): void
@@ -105,6 +141,7 @@ class PublicPagesTest extends TestCase
     {
         $response = $this->post('/contact', [
             'name' => 'Wali Murid',
+            'email' => 'wali@example.com',
             'phone' => '0812-0000-0000',
             'message' => 'Saya ingin bertanya soal pendaftaran.',
         ]);
@@ -117,11 +154,11 @@ class PublicPagesTest extends TestCase
         ]);
     }
 
-    public function test_contact_form_requires_name_phone_and_message(): void
+    public function test_contact_form_requires_name_email_phone_and_message(): void
     {
         $response = $this->post('/contact', []);
 
-        $response->assertSessionHasErrors(['name', 'phone', 'message']);
+        $response->assertSessionHasErrors(['name', 'email', 'phone', 'message']);
         $this->assertSame(0, ContactMessage::query()->count());
     }
 
@@ -176,6 +213,109 @@ class PublicPagesTest extends TestCase
     public function test_unknown_staff_member_detail_page_returns_404(): void
     {
         $this->get('/about/sumber-daya-manusia/999999')->assertNotFound();
+    }
+
+    public function test_uploaded_image_urls_do_not_depend_on_app_url(): void
+    {
+        // A hosted install left on APP_URL=http://localhost:8000 served
+        // every uploaded image from that address, i.e. the visitor's own
+        // machine. Image URLs now follow the request host instead.
+        config([
+            'app.url' => 'http://localhost:8000',
+            'filesystems.disks.public.url' => 'http://localhost:8000/storage',
+        ]);
+
+        Photo::factory()->create([
+            'status' => 'published',
+            'image_path' => 'ecms/image_path/foto.png',
+            'caption' => 'Foto Uji URL',
+        ]);
+
+        // Request an absolute URL on a different host: $this->get('/path')
+        // would build the request FROM app.url, which is the very value
+        // being treated as untrustworthy here.
+        $response = $this->get('http://kbaisyiyah2dau.sch.id/gallery');
+
+        $response->assertOk();
+        $response->assertSee('http://kbaisyiyah2dau.sch.id/storage/ecms/image_path/foto.png', false);
+        $response->assertDontSee('http://localhost:8000/storage', false);
+    }
+
+    /** The gallery category the hero's activity card is wired to (seeded in setUp). */
+    private function activityCategory(): GalleryCategory
+    {
+        return GalleryCategory::query()->firstOrCreate(
+            ['slug' => config('ecms.home_activity_card.category_slug')],
+            ['name' => config('ecms.home_activity_card.category_name'), 'sort_order' => 1],
+        );
+    }
+
+    public function test_home_activity_card_shows_newest_photo_of_configured_category(): void
+    {
+        $category = $this->activityCategory();
+
+        // sort_order deliberately puts the older photo first: the card
+        // tracks what was added last, not the admin's gallery ordering.
+        Photo::factory()->create([
+            'gallery_category_id' => $category->id,
+            'status' => 'published',
+            'image_path' => 'ecms/image_path/harian-lama.png',
+            'caption' => 'Kegiatan Lama',
+            'sort_order' => 1,
+            'created_at' => now()->subWeek(),
+        ]);
+
+        Photo::factory()->create([
+            'gallery_category_id' => $category->id,
+            'status' => 'published',
+            'image_path' => 'ecms/image_path/harian-baru.png',
+            'caption' => 'Kegiatan Terbaru',
+            'sort_order' => 9,
+            'created_at' => now(),
+        ]);
+
+        $response = $this->get('/');
+
+        $response->assertOk();
+        // The gallery teaser lower down legitimately renders the older photo
+        // too, so assert on the activity card's own caption markup.
+        $response->assertSee('text-sand-700 font-semibold truncate">Kegiatan Terbaru</p>', false);
+        $response->assertSee('storage/ecms/image_path/harian-baru.png', false);
+    }
+
+    public function test_home_activity_card_falls_back_to_label_without_photos(): void
+    {
+        $this->activityCategory();
+
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSee(config('ecms.home_activity_card.category_name'));
+    }
+
+    public function test_home_activity_card_ignores_draft_and_imageless_photos(): void
+    {
+        $category = $this->activityCategory();
+
+        Photo::factory()->create([
+            'gallery_category_id' => $category->id,
+            'status' => 'draft',
+            'image_path' => 'ecms/image_path/harian-draft.png',
+            'caption' => 'Masih Draft',
+        ]);
+
+        Photo::factory()->create([
+            'gallery_category_id' => $category->id,
+            'status' => 'published',
+            'image_path' => null,
+            'caption' => 'Tanpa Gambar',
+        ]);
+
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertDontSee('harian-draft.png', false);
+        $response->assertDontSee('Tanpa Gambar');
     }
 
     public function test_login_page_renders(): void
