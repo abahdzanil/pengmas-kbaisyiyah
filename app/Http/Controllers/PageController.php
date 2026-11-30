@@ -18,7 +18,34 @@ class PageController extends Controller
         return view('pages.home', [
             'features' => Feature::published()->ordered()->get(),
             'latestPhotos' => Photo::published()->ordered()->whereNotNull('image_path')->take(4)->get(),
+            'activityPhoto' => $this->activityCardPhoto(),
         ]);
+    }
+
+    /**
+     * Newest published photo for the hero's small activity card. Returns
+     * null when the configured category is missing or has no published
+     * photo yet, and the view then renders a plain placeholder.
+     */
+    private function activityCardPhoto(): ?Photo
+    {
+        $config = config('ecms.home_activity_card');
+
+        $category = GalleryCategory::query()
+            ->where('slug', $config['category_slug'])
+            ->orWhere('name', $config['category_name'])
+            ->first();
+
+        if (! $category) {
+            return null;
+        }
+
+        return $category->photos()
+            ->published()
+            ->whereNotNull('image_path')
+            ->latest('created_at')
+            ->latest('id')
+            ->first();
     }
 
     public function about(): View

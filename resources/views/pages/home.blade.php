@@ -45,12 +45,25 @@
             </div>
           </x-ecms.image>
         </div>
-        <div class="hidden sm:block absolute -bottom-8 -left-8 w-40 border border-sand-300 bg-white p-3 shadow-sm">
-          <div class="aspect-square bg-sand-200 border border-sand-300 flex flex-col items-center justify-center gap-2 text-center px-3">
-            <x-icon name="camera" :size="20" stroke="#9c7838" />
-            <p class="text-[10px] uppercase tracking-wide text-sand-700 font-semibold">Kegiatan Harian</p>
-          </div>
-        </div>
+        {{-- Small card overlapping the hero: the newest published photo of the
+             "Kegiatan Harian" gallery category (config: ecms.home_activity_card),
+             so filling that category in the admin panel updates the homepage. --}}
+        @php $activityLabel = config('ecms.home_activity_card.category_name'); @endphp
+        <a href="{{ route('gallery') }}" class="hidden sm:block group absolute -bottom-8 -left-8 w-40 border border-sand-300 bg-white p-3 shadow-sm hover:border-forest-600 transition-colors">
+          @if ($activityPhoto)
+            <div class="aspect-square overflow-hidden border border-sand-300 bg-sand-200">
+              <img src="{{ asset('storage/'.$activityPhoto->image_path) }}"
+                alt="{{ $activityPhoto->caption ?: $activityLabel }}"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+            </div>
+            <p class="mt-2 text-[10px] uppercase tracking-wide text-sand-700 font-semibold truncate">{{ $activityPhoto->caption ?: $activityLabel }}</p>
+          @else
+            <div class="aspect-square bg-sand-200 border border-sand-300 flex flex-col items-center justify-center gap-2 text-center px-3">
+              <x-icon name="camera" :size="20" stroke="#9c7838" />
+              <p class="text-[10px] uppercase tracking-wide text-sand-700 font-semibold">{{ $activityLabel }}</p>
+            </div>
+          @endif
+        </a>
       </div>
     </div>
 

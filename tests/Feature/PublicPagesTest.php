@@ -6,6 +6,7 @@ use App\Models\Article;
 use App\Models\ContactMessage;
 use App\Models\EducationHistory;
 use App\Models\Feature;
+use App\Models\GalleryCategory;
 use App\Models\Photo;
 use App\Models\StaffMember;
 use Database\Seeders\EcmsSeeder;
@@ -238,6 +239,83 @@ class PublicPagesTest extends TestCase
         $response->assertOk();
         $response->assertSee('http://kbaisyiyah2dau.sch.id/storage/ecms/image_path/foto.png', false);
         $response->assertDontSee('http://localhost:8000/storage', false);
+    }
+
+    /** The gallery category the hero's activity card is wired to (seeded in setUp). */
+    private function activityCategory(): GalleryCategory
+    {
+        return GalleryCategory::query()->firstOrCreate(
+            ['slug' => config('ecms.home_activity_card.category_slug')],
+            ['name' => config('ecms.home_activity_card.category_name'), 'sort_order' => 1],
+        );
+    }
+
+    public function test_home_activity_card_shows_newest_photo_of_configured_category(): void
+    {
+        $category = $this->activityCategory();
+
+        // sort_order deliberately puts the older photo first: the card
+        // tracks what was added last, not the admin's gallery ordering.
+        Photo::factory()->create([
+            'gallery_category_id' => $category->id,
+            'status' => 'published',
+            'image_path' => 'ecms/image_path/harian-lama.png',
+            'caption' => 'Kegiatan Lama',
+            'sort_order' => 1,
+            'created_at' => now()->subWeek(),
+        ]);
+
+        Photo::factory()->create([
+            'gallery_category_id' => $category->id,
+            'status' => 'published',
+            'image_path' => 'ecms/image_path/harian-baru.png',
+            'caption' => 'Kegiatan Terbaru',
+            'sort_order' => 9,
+            'created_at' => now(),
+        ]);
+
+        $response = $this->get('/');
+
+        $response->assertOk();
+        // The gallery teaser lower down legitimately renders the older photo
+        // too, so assert on the activity card's own caption markup.
+        $response->assertSee('text-sand-700 font-semibold truncate">Kegiatan Terbaru</p>', false);
+        $response->assertSee('storage/ecms/image_path/harian-baru.png', false);
+    }
+
+    public function test_home_activity_card_falls_back_to_label_without_photos(): void
+    {
+        $this->activityCategory();
+
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSee(config('ecms.home_activity_card.category_name'));
+    }
+
+    public function test_home_activity_card_ignores_draft_and_imageless_photos(): void
+    {
+        $category = $this->activityCategory();
+
+        Photo::factory()->create([
+            'gallery_category_id' => $category->id,
+            'status' => 'draft',
+            'image_path' => 'ecms/image_path/harian-draft.png',
+            'caption' => 'Masih Draft',
+        ]);
+
+        Photo::factory()->create([
+            'gallery_category_id' => $category->id,
+            'status' => 'published',
+            'image_path' => null,
+            'caption' => 'Tanpa Gambar',
+        ]);
+
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertDontSee('harian-draft.png', false);
+        $response->assertDontSee('Tanpa Gambar');
     }
 
     public function test_login_page_renders(): void

@@ -156,4 +156,17 @@ return [
             ],
         ],
     ],
+
+    /*
+     * The small photo card that overlaps the hero image on the home page.
+     * It shows the newest published photo from this gallery category, so
+     * the homepage follows the gallery instead of holding its own copy.
+     * Matched on the category's slug first, then its name, so a category
+     * the admin created by hand still resolves. If the category has no
+     * published photo yet the card falls back to a labelled placeholder.
+     */
+    'home_activity_card' => [
+        'category_slug' => 'harian',
+        'category_name' => 'Kegiatan Harian',
+    ],
 ];
