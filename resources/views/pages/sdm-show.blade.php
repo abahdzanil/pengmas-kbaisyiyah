@@ -13,7 +13,7 @@
 
     <div class="flex flex-col sm:flex-row items-center sm:items-end gap-6">
       @if ($member->photo_path)
-        <img src="{{ Storage::url($member->photo_path) }}" alt="{{ $member->name }}" class="w-28 h-28 rounded-full object-cover border border-sand-300 shrink-0">
+        <img src="{{ asset('storage/'.$member->photo_path) }}" alt="{{ $member->name }}" class="w-28 h-28 rounded-full object-cover border border-sand-300 shrink-0">
       @else
         <div class="w-28 h-28 rounded-full bg-forest-100 border border-forest-200 text-forest-700 flex items-center justify-center text-2xl font-bold shrink-0">
           {{ $member->initials }}

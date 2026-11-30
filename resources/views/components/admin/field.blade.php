@@ -11,7 +11,7 @@
     <div class="flex items-center gap-4" data-ecms-image-field>
       <div class="w-24 h-24 border border-sand-300 bg-sand-50 flex items-center justify-center shrink-0 overflow-hidden" data-ecms-image-preview>
         @if ($current)
-          <img src="{{ Storage::url($current) }}" alt="" class="w-full h-full object-cover">
+          <img src="{{ asset('storage/'.$current) }}" alt="" class="w-full h-full object-cover">
         @else
           <x-icon name="camera" :size="20" stroke="#c7ab6c" />
         @endif

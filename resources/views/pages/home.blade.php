@@ -115,7 +115,7 @@
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
       @foreach ($latestPhotos as $photo)
         <a href="{{ route('gallery') }}" class="group aspect-square overflow-hidden border border-sand-300 bg-sand-100 block">
-          <img src="{{ Storage::url($photo->image_path) }}" alt="{{ $photo->caption }}"
+          <img src="{{ asset('storage/'.$photo->image_path) }}" alt="{{ $photo->caption }}"
             class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
         </a>
       @endforeach

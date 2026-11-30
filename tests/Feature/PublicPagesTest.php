@@ -107,7 +107,9 @@ class PublicPagesTest extends TestCase
         $response = $this->get('/gallery');
 
         $response->assertOk();
-        $response->assertSee('data-lightbox-src="/storage/'.$photo->image_path.'"', false);
+        // Substring, not an exact prefix: image URLs are absolute (asset()),
+        // and the host depends on the request.
+        $response->assertSee('data-lightbox-src="'.asset('storage/'.$photo->image_path).'"', false);
         $response->assertSee('data-lightbox-caption="Kegiatan Mengaji Pagi"', false);
         $response->assertSee('id="galleryLightbox"', false);
     }
@@ -210,6 +212,32 @@ class PublicPagesTest extends TestCase
     public function test_unknown_staff_member_detail_page_returns_404(): void
     {
         $this->get('/about/sumber-daya-manusia/999999')->assertNotFound();
+    }
+
+    public function test_uploaded_image_urls_do_not_depend_on_app_url(): void
+    {
+        // A hosted install left on APP_URL=http://localhost:8000 served
+        // every uploaded image from that address, i.e. the visitor's own
+        // machine. Image URLs now follow the request host instead.
+        config([
+            'app.url' => 'http://localhost:8000',
+            'filesystems.disks.public.url' => 'http://localhost:8000/storage',
+        ]);
+
+        Photo::factory()->create([
+            'status' => 'published',
+            'image_path' => 'ecms/image_path/foto.png',
+            'caption' => 'Foto Uji URL',
+        ]);
+
+        // Request an absolute URL on a different host: $this->get('/path')
+        // would build the request FROM app.url, which is the very value
+        // being treated as untrustworthy here.
+        $response = $this->get('http://kbaisyiyah2dau.sch.id/gallery');
+
+        $response->assertOk();
+        $response->assertSee('http://kbaisyiyah2dau.sch.id/storage/ecms/image_path/foto.png', false);
+        $response->assertDontSee('http://localhost:8000/storage', false);
     }
 
     public function test_login_page_renders(): void

@@ -30,10 +30,10 @@
         <button type="button"
           class="gallery-card group relative aspect-square overflow-hidden border border-sand-300 bg-sand-100"
           data-category="{{ $photo->category?->slug }}"
-          data-lightbox-src="{{ Storage::url($photo->image_path) }}"
+          data-lightbox-src="{{ asset('storage/'.$photo->image_path) }}"
           data-lightbox-caption="{{ $photo->caption }}"
           aria-label="Lihat foto: {{ $photo->caption }}">
-          <img src="{{ Storage::url($photo->image_path) }}" alt="{{ $photo->caption }}"
+          <img src="{{ asset('storage/'.$photo->image_path) }}" alt="{{ $photo->caption }}"
             class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
           <span class="absolute inset-x-0 bottom-0 bg-forest-900/75 text-sand-50 text-xs font-semibold px-3 py-2 text-left opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity">
             {{ $photo->caption }}
