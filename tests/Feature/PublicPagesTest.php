@@ -9,6 +9,7 @@ use App\Models\Feature;
 use App\Models\GalleryCategory;
 use App\Models\Photo;
 use App\Models\StaffMember;
+use App\Models\Testimonial;
 use Database\Seeders\EcmsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -127,6 +128,33 @@ class PublicPagesTest extends TestCase
 
         $this->get('/gallery')->assertDontSee('Placeholder Tanpa Gambar');
         $this->get('/')->assertDontSee('Placeholder Tanpa Gambar');
+    }
+
+    public function test_home_page_shows_published_testimonials_only(): void
+    {
+        Testimonial::factory()->create([
+            'name' => 'Bapak Ahmad',
+            'role' => 'Wali Murid',
+            'content' => 'Guru-gurunya sangat sabar dan perhatian.',
+            'photo_path' => 'ecms/photo_path/ahmad.jpg',
+        ]);
+        Testimonial::factory()->create(['name' => 'Testimoni Draft', 'status' => 'draft']);
+
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSee('Apa Kata Orang Tua tentang Kami');
+        $response->assertSee('Bapak Ahmad');
+        $response->assertSee('Guru-gurunya sangat sabar dan perhatian.');
+        $response->assertSee('storage/ecms/photo_path/ahmad.jpg');
+        $response->assertDontSee('Testimoni Draft');
+    }
+
+    public function test_home_page_shows_testimonial_section_with_empty_state(): void
+    {
+        $this->get('/')->assertOk()
+            ->assertSee('Apa Kata Orang Tua tentang Kami')
+            ->assertSee('Belum ada testimoni yang ditampilkan.');
     }
 
     public function test_draft_feature_is_hidden_from_home_page(): void

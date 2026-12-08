@@ -9,6 +9,7 @@ use App\Models\GalleryCategory;
 use App\Models\MissionPoint;
 use App\Models\Photo;
 use App\Models\StaffMember;
+use App\Models\Testimonial;
 use Illuminate\View\View;
 
 class PageController extends Controller
@@ -19,6 +20,7 @@ class PageController extends Controller
             'features' => Feature::published()->ordered()->get(),
             'latestPhotos' => Photo::published()->ordered()->whereNotNull('image_path')->take(4)->get(),
             'activityPhoto' => $this->activityCardPhoto(),
+            'testimonials' => Testimonial::published()->ordered()->get(),
         ]);
     }
 

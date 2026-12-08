@@ -8,6 +8,7 @@ use App\Models\GalleryCategory;
 use App\Models\MissionPoint;
 use App\Models\Photo;
 use App\Models\StaffMember;
+use App\Models\Testimonial;
 
 /**
  * Registry of every ECMS collection, keyed by its route/resource slug.
@@ -46,6 +47,20 @@ return [
                 ['name' => 'icon', 'type' => 'text', 'rules' => ['nullable', 'string', 'max:40']],
                 ['name' => 'title', 'type' => 'text', 'rules' => ['required', 'string', 'max:120']],
                 ['name' => 'description', 'type' => 'textarea', 'rules' => ['required', 'string', 'max:500']],
+            ],
+        ],
+
+        'testimonials' => [
+            'model' => Testimonial::class,
+            'label' => 'Testimoni (Home)',
+            'label_field' => 'name',
+            'has_status' => true,
+            'has_sort' => true,
+            'image_field' => 'photo_path',
+            'fields' => [
+                ['name' => 'name', 'type' => 'text', 'label' => 'Nama Pemberi Testimoni', 'rules' => ['required', 'string', 'max:120']],
+                ['name' => 'role', 'type' => 'text', 'label' => 'Keterangan (mis. Wali Murid)', 'rules' => ['nullable', 'string', 'max:120']],
+                ['name' => 'content', 'type' => 'textarea', 'label' => 'Isi Testimoni', 'rules' => ['required', 'string', 'max:1000']],
             ],
         ],
 

@@ -135,6 +135,8 @@
           <x-admin.field section="home" key="about_teaser_title" label="Tentang Kami (Teaser) — Judul" />
           <x-admin.field section="home" key="about_teaser_body" label="Tentang Kami (Teaser) — Isi" type="richtext" />
           <x-admin.field section="home" key="about_teaser_visi" label="Kutipan Visi" type="textarea" />
+          <x-admin.field section="home" key="testimoni_eyebrow" label="Testimoni — Label Kecil" />
+          <x-admin.field section="home" key="testimoni_title" label="Testimoni — Judul" />
           <x-admin.field section="home" key="gallery_teaser_eyebrow" label="Galeri (Teaser) — Label Kecil" />
           <x-admin.field section="home" key="gallery_teaser_title" label="Galeri (Teaser) — Judul" />
           <x-admin.field section="home" key="contact_cta_eyebrow" label="CTA Kontak — Label Kecil" />
@@ -147,6 +149,9 @@
 
         <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mb-4">Kartu Keunggulan</p>
         <x-admin.collection-manager resource="features" />
+
+        <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mb-4 mt-10">Testimoni</p>
+        <x-admin.collection-manager resource="testimonials" />
       </section>
 
       <!-- ===== PANEL: KELOLA ABOUT US ===== -->

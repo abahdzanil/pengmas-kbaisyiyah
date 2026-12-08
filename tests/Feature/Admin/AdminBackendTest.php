@@ -8,6 +8,7 @@ use App\Models\Feature;
 use App\Models\SectionContent;
 use App\Models\SiteSetting;
 use App\Models\StaffMember;
+use App\Models\Testimonial;
 use App\Models\User;
 use Database\Seeders\EcmsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -119,6 +120,37 @@ class AdminBackendTest extends TestCase
 
         $this->actingAs($admin)->deleteJson("/admin/features/{$id}")->assertOk();
         $this->assertModelMissing(Feature::find($id) ?? new Feature(['id' => $id]));
+    }
+
+    public function test_admin_can_crud_a_testimonial_with_photo(): void
+    {
+        Storage::fake('public');
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        $create = $this->actingAs($admin)->post('/admin/testimonials', [
+            'name' => 'Ibu Siti',
+            'role' => 'Wali Murid',
+            'content' => 'Anak saya senang sekali belajar di sini.',
+            'image' => UploadedFile::fake()->image('siti.jpg'),
+        ], ['Accept' => 'application/json']);
+        $create->assertCreated();
+        $testimonial = Testimonial::findOrFail($create->json('data.id'));
+        $this->assertNotNull($testimonial->photo_path);
+        Storage::disk('public')->assertExists($testimonial->photo_path);
+
+        $this->actingAs($admin)->putJson("/admin/testimonials/{$testimonial->id}", [
+            'name' => 'Ibu Siti Aminah',
+            'content' => 'Isi testimoni diperbarui.',
+        ])->assertOk();
+        $this->assertSame('Ibu Siti Aminah', $testimonial->fresh()->name);
+
+        $this->actingAs($admin)->postJson('/admin/testimonials', ['name' => 'Tanpa Isi'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('content');
+
+        $this->actingAs($admin)->deleteJson("/admin/testimonials/{$testimonial->id}")->assertOk();
+        $this->assertSoftDeleted($testimonial);
+        Storage::disk('public')->assertMissing($testimonial->photo_path);
     }
 
     public function test_admin_can_create_article_with_auto_slug(): void

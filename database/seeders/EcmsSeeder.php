@@ -95,6 +95,8 @@ class EcmsSeeder extends Seeder
             'about_teaser_visi' => ['Terwujudnya generasi usia dini yang beriman, berakhlak mulia, cerdas, dan mandiri.', 'text'],
             'gallery_teaser_eyebrow' => ['Galeri Kegiatan', 'text'],
             'gallery_teaser_title' => ['Momen Belajar dan Bermain Sehari-hari', 'text'],
+            'testimoni_eyebrow' => ['Testimoni', 'text'],
+            'testimoni_title' => ['Apa Kata Orang Tua tentang Kami', 'text'],
             'contact_cta_eyebrow' => ['Hubungi Kami', 'text'],
             'contact_cta_title' => ['Tertarik Mendaftarkan Putra-Putri Anda?', 'text'],
             'contact_cta_body' => ['Silakan hubungi kami untuk informasi pendaftaran, kunjungan, atau konsultasi lebih lanjut.', 'text'],

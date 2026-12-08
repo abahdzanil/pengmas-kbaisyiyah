@@ -112,6 +112,43 @@
   </div>
 </section>
 
+<!-- ============ TESTIMONI ============ -->
+<section class="py-24 border-b border-sand-200 bg-sand-100/60">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8">
+    <div class="max-w-2xl mb-14">
+      <x-ecms.text section="home" key="testimoni_eyebrow" tag="p" class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mb-4" />
+      <x-ecms.text section="home" key="testimoni_title" tag="h2" class="font-extrabold text-3xl sm:text-4xl text-forest-800" />
+    </div>
+
+    @if ($testimonials->isEmpty())
+      <p class="border border-dashed border-sand-300 bg-white px-8 py-10 text-center text-sm text-ink/60">Belum ada testimoni yang ditampilkan.</p>
+    @else
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      @foreach ($testimonials as $testimonial)
+        <figure class="border border-sand-300 bg-white p-8 flex flex-col">
+          <span aria-hidden="true" class="font-extrabold text-5xl leading-none text-sand-400 mb-2">&ldquo;</span>
+          <blockquote class="text-[15px] leading-relaxed text-ink/80 flex-1 whitespace-pre-line">{{ $testimonial->content }}</blockquote>
+          <figcaption class="flex items-center gap-4 mt-8 pt-6 border-t border-sand-200">
+            @if ($testimonial->photo_path)
+              <img src="{{ asset('storage/'.$testimonial->photo_path) }}" alt="{{ $testimonial->name }}"
+                class="w-14 h-14 rounded-full object-cover border border-sand-300 shrink-0">
+            @else
+              <span class="w-14 h-14 rounded-full bg-forest-100 border border-forest-200 text-forest-700 font-bold flex items-center justify-center shrink-0">{{ $testimonial->initials() }}</span>
+            @endif
+            <span class="min-w-0">
+              <span class="block font-bold text-forest-800">{{ $testimonial->name }}</span>
+              @if ($testimonial->role)
+                <span class="block text-xs uppercase tracking-wide text-ink/50 mt-0.5">{{ $testimonial->role }}</span>
+              @endif
+            </span>
+          </figcaption>
+        </figure>
+      @endforeach
+    </div>
+    @endif
+  </div>
+</section>
+
 <!-- ============ GALLERY TEASER ============ -->
 <section class="py-24 border-b border-sand-200">
   <div class="max-w-6xl mx-auto px-6 lg:px-8">
