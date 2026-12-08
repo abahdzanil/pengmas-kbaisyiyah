@@ -121,12 +121,15 @@ document.addEventListener('DOMContentLoaded', function () {
       var fields = scope.querySelectorAll('[data-ecms-content]');
       btn.disabled = true;
       try {
-        await Promise.all(Array.from(fields).map(function (field) {
-          return api('/admin/content/' + field.dataset.section + '/' + field.dataset.key, Object.assign(
-            { method: 'PATCH' },
-            jsonBody({ value: field.value })
-          ));
-        }));
+        // One request for the whole panel, not one per field: a burst of
+        // parallel requests exceeds shared hosting's per-account process
+        // limit and part of the save fails (see ContentController::bulkUpdate).
+        var items = Array.from(fields).map(function (field) {
+          return { section: field.dataset.section, key: field.dataset.key, value: field.value };
+        });
+        if (items.length) {
+          await api('/admin/content', Object.assign({ method: 'PATCH' }, jsonBody({ items: items })));
+        }
         toast('Perubahan tersimpan.');
       } catch (e) {
         toast(e.message, true);

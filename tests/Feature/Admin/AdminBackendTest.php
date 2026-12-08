@@ -96,6 +96,41 @@ class AdminBackendTest extends TestCase
         $this->assertSame('New title', SectionContent::forSection('home')['hero_title']);
     }
 
+    public function test_admin_can_save_a_whole_panel_in_one_request(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        $this->actingAs($admin)->patchJson('/admin/content', [
+            'items' => [
+                ['section' => 'home', 'key' => 'hero_title', 'value' => 'Judul Baru'],
+                ['section' => 'home', 'key' => 'hero_subtitle', 'value' => '<p>Sub</p><script>alert(1)</script>'],
+                ['section' => 'home', 'key' => 'contact_cta_body', 'value' => ''],
+            ],
+        ])->assertOk()->assertJson(['success' => true]);
+
+        $home = SectionContent::forSection('home');
+        $this->assertSame('Judul Baru', $home['hero_title']);
+        $this->assertStringNotContainsString('<script', $home['hero_subtitle']);
+        $this->assertSame('', (string) $home['contact_cta_body']);
+    }
+
+    public function test_bulk_save_rejects_unknown_and_image_keys_without_saving_anything(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+        $before = SectionContent::forSection('home')['hero_title'];
+
+        foreach (['tidak_ada', 'hero_image'] as $badKey) {
+            $this->actingAs($admin)->patchJson('/admin/content', [
+                'items' => [
+                    ['section' => 'home', 'key' => 'hero_title', 'value' => 'Tidak Boleh Tersimpan'],
+                    ['section' => 'home', 'key' => $badKey, 'value' => 'x'],
+                ],
+            ])->assertUnprocessable();
+        }
+
+        $this->assertSame($before, SectionContent::forSection('home')['hero_title']);
+    }
+
     public function test_admin_can_crud_a_collection_item(): void
     {
         $admin = User::factory()->create(['is_admin' => true]);

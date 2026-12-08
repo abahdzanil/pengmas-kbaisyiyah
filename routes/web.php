@@ -40,6 +40,7 @@ Route::middleware('auth')->post('/logout', [AuthController::class, 'destroy'])->
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin', 'throttle:300,1'])->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
+    Route::patch('/content', [ContentController::class, 'bulkUpdate'])->name('content.bulk');
     Route::patch('/content/{section}/{key}', [ContentController::class, 'update'])->name('content.update');
     Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');
 
