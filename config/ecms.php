@@ -154,6 +154,7 @@ return [
                     'name' => 'gallery_category_id', 'type' => 'select', 'rules' => ['nullable', 'exists:gallery_categories,id'],
                     'options_using' => [GalleryCategory::class, 'selectOptions'],
                 ],
+                ['name' => 'is_home_activity', 'type' => 'boolean', 'label' => 'Tampilkan di Kartu Kegiatan Home', 'rules' => ['sometimes', 'boolean']],
             ],
         ],
 
@@ -177,7 +178,9 @@ return [
 
     /*
      * The small photo card that overlaps the hero image on the home page.
-     * It shows the newest published photo from this gallery category, so
+     * A published photo ticked "Tampilkan di Kartu Kegiatan Home" in the
+     * gallery admin always wins. Without one, it shows the newest
+     * published photo from this gallery category, so
      * the homepage follows the gallery instead of holding its own copy.
      * Matched on the category's slug first, then its name, so a category
      * the admin created by hand still resolves. If the category has no

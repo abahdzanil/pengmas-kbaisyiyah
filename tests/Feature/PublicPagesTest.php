@@ -311,6 +311,36 @@ class PublicPagesTest extends TestCase
         $response->assertSee('storage/ecms/image_path/harian-baru.png', false);
     }
 
+    public function test_home_activity_card_prefers_the_photo_the_admin_ticked(): void
+    {
+        $category = $this->activityCategory();
+        Photo::factory()->create([
+            'gallery_category_id' => $category->id,
+            'status' => 'published',
+            'image_path' => 'ecms/image_path/harian-baru.png',
+            'caption' => 'Terbaru Kategori',
+            'created_at' => now(),
+        ]);
+        $chosen = Photo::factory()->create([
+            'status' => 'published',
+            'image_path' => 'ecms/image_path/guru-murid.png',
+            'caption' => 'Mengaji Bersama Guru',
+            'is_home_activity' => true,
+            'created_at' => now()->subMonth(),
+        ]);
+
+        $this->get('/')->assertSee('text-sand-700 font-semibold truncate">Mengaji Bersama Guru</p>', false);
+
+        // Ticking another photo un-ticks the first: only one card photo.
+        $other = Photo::factory()->create(['status' => 'published', 'image_path' => 'ecms/image_path/lain.png', 'caption' => 'Foto Lain']);
+        $other->update(['is_home_activity' => true]);
+        $this->assertFalse($chosen->fresh()->is_home_activity);
+
+        // A ticked photo that is still a draft never reaches the public page.
+        $other->update(['status' => 'draft']);
+        $this->get('/')->assertSee('text-sand-700 font-semibold truncate">Terbaru Kategori</p>', false);
+    }
+
     public function test_home_activity_card_falls_back_to_label_without_photos(): void
     {
         $this->activityCategory();

@@ -31,6 +31,16 @@ class PageController extends Controller
      */
     private function activityCardPhoto(): ?Photo
     {
+        // The photo the admin picked for the card, if any.
+        $chosen = Photo::published()
+            ->where('is_home_activity', true)
+            ->whereNotNull('image_path')
+            ->latest('updated_at')
+            ->first();
+        if ($chosen) {
+            return $chosen;
+        }
+
         $config = config('ecms.home_activity_card');
 
         $category = GalleryCategory::query()
