@@ -12,6 +12,15 @@ class MediaService
 
     public const ALLOWED_MIMES = ['jpeg', 'jpg', 'png', 'webp', 'gif'];
 
+    public const VIDEO_MAX_KILOBYTES = 512000; // 500 MB
+
+    /**
+     * MP4 (H.264) and WebM are the formats every current browser plays in
+     * a <video> tag. MOV/AVI are left out on purpose: they upload fine but
+     * then show a black box on the public page in Chrome/Firefox.
+     */
+    public const VIDEO_MIMES = ['mp4', 'webm'];
+
     /**
      * Validation rules for an incoming image upload. SVG is deliberately
      * excluded from ALLOWED_MIMES — it isn't raster-safe without an XML
@@ -27,6 +36,50 @@ class MediaService
             'mimes:'.implode(',', self::ALLOWED_MIMES),
             'max:'.self::MAX_KILOBYTES,
         ];
+    }
+
+    /**
+     * Validation rules for an incoming video upload (e.g. the home page's
+     * profile video).
+     *
+     * @return array<int, string>
+     */
+    public static function videoRules(bool $required = false): array
+    {
+        return [
+            $required ? 'required' : 'nullable',
+            'file',
+            'mimes:'.implode(',', self::VIDEO_MIMES),
+            'max:'.self::VIDEO_MAX_KILOBYTES,
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function videoValidationMessages(string $attribute = 'video'): array
+    {
+        return [
+            "{$attribute}.uploaded" => 'Gagal mengunggah video — ukuran file melebihi batas server. Maksimal '.self::videoMaxLabel().'.',
+            "{$attribute}.max" => 'Ukuran video maksimal '.self::videoMaxLabel().'.',
+            "{$attribute}.mimes" => 'Format video harus '.self::videoAllowedLabel().'.',
+            "{$attribute}.file" => 'File video gagal diunggah.',
+        ];
+    }
+
+    public static function videoHint(): string
+    {
+        return 'Format: '.self::videoAllowedLabel().' · Maksimal '.self::videoMaxLabel().'.';
+    }
+
+    public static function videoAllowedLabel(): string
+    {
+        return strtoupper(implode(', ', self::VIDEO_MIMES));
+    }
+
+    public static function videoMaxLabel(): string
+    {
+        return (int) (self::VIDEO_MAX_KILOBYTES / 1024).' MB';
     }
 
     /**

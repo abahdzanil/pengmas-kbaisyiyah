@@ -20,7 +20,9 @@ class ContentService
      */
     public function update(SectionContent $content, ?string $value, ?UploadedFile $file, bool $clear): SectionContent
     {
-        if ($content->type === 'image') {
+        if (in_array($content->type, ['image', 'video'], true)) {
+            $isVideo = $content->type === 'video';
+
             if ($file) {
                 $content->value = $this->media->replace($file, "ecms/{$content->section}", $content->value);
             } elseif ($clear) {
@@ -31,9 +33,9 @@ class ContentService
                 // body because it exceeded post_max_size, so validation saw
                 // no 'image' key at all and 'nullable' let it through. Fail
                 // loudly instead of reporting a save that changed nothing.
-                throw ValidationException::withMessages([
-                    'image' => 'Gambar gagal diunggah — ukuran file terlalu besar. Maksimal '.MediaService::maxLabel().'.',
-                ]);
+                throw ValidationException::withMessages($isVideo
+                    ? ['video' => 'Video gagal diunggah — ukuran file terlalu besar. Maksimal '.MediaService::videoMaxLabel().'.']
+                    : ['image' => 'Gambar gagal diunggah — ukuran file terlalu besar. Maksimal '.MediaService::maxLabel().'.']);
             }
         } else {
             if ($value === null) {

@@ -131,6 +131,41 @@ class AdminBackendTest extends TestCase
         $this->assertSame($before, SectionContent::forSection('home')['hero_title']);
     }
 
+    public function test_admin_can_upload_and_clear_the_profile_video(): void
+    {
+        Storage::fake('public');
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        $this->actingAs($admin)->patch('/admin/content/home/profile_video', [
+            'video' => UploadedFile::fake()->create('profil.mp4', 5000, 'video/mp4'),
+        ], ['Accept' => 'application/json'])->assertOk();
+
+        $path = SectionContent::forSection('home')['profile_video'];
+        Storage::disk('public')->assertExists($path);
+        $this->get('/')->assertSee('storage/'.$path)->assertSee('autoplay muted loop playsinline', false);
+
+        $this->actingAs($admin)->patch('/admin/content/home/profile_video', [
+            'video' => UploadedFile::fake()->create('virus.exe', 10, 'application/x-msdownload'),
+        ], ['Accept' => 'application/json'])->assertUnprocessable()->assertJsonValidationErrors('video');
+
+        $this->actingAs($admin)->patchJson('/admin/content/home/profile_video', ['clear' => true])->assertOk();
+        Storage::disk('public')->assertMissing($path);
+        $this->get('/')->assertDontSee('<video', false);
+    }
+
+    public function test_testimonial_content_accepts_more_than_a_thousand_words(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+        $content = trim(str_repeat('kata ', 1500));
+
+        $this->actingAs($admin)->postJson('/admin/testimonials', [
+            'name' => 'Ibu Panjang',
+            'content' => $content,
+        ])->assertCreated();
+
+        $this->assertSame($content, Testimonial::query()->where('name', 'Ibu Panjang')->value('content'));
+    }
+
     public function test_admin_can_crud_a_collection_item(): void
     {
         $admin = User::factory()->create(['is_admin' => true]);

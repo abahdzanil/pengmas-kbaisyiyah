@@ -60,7 +60,7 @@ return [
             'fields' => [
                 ['name' => 'name', 'type' => 'text', 'label' => 'Nama Pemberi Testimoni', 'rules' => ['required', 'string', 'max:120']],
                 ['name' => 'role', 'type' => 'text', 'label' => 'Keterangan (mis. Wali Murid)', 'rules' => ['nullable', 'string', 'max:120']],
-                ['name' => 'content', 'type' => 'textarea', 'label' => 'Isi Testimoni', 'rules' => ['required', 'string', 'max:1000']],
+                ['name' => 'content', 'type' => 'textarea', 'label' => 'Isi Testimoni', 'rules' => ['required', 'string', 'max:20000']],
             ],
         ],
 

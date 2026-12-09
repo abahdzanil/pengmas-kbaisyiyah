@@ -143,25 +143,35 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-ecms-image]').forEach(function (input) {
     input.addEventListener('change', async function () {
       if (!input.files[0]) return;
+      // The profile video shares this upload flow; data-upload-field
+      // tells the server which validation rules apply.
+      var isVideo = input.dataset.uploadField === 'video';
       var fd = new FormData();
-      fd.append('image', input.files[0]);
+      fd.append(isVideo ? 'video' : 'image', input.files[0]);
       fd.append('_method', 'PATCH');
+      input.disabled = true;
+      if (isVideo) toast('Mengunggah video, mohon tunggu…');
       try {
         var res = await api('/admin/content/' + input.dataset.section + '/' + input.dataset.key, { method: 'POST', body: fd });
         var preview = input.closest('[data-ecms-image-field]')?.querySelector('[data-ecms-image-preview]');
         if (preview && res.data && res.data.value) {
-          preview.innerHTML = '<img src="/storage/' + res.data.value + '" class="w-full h-full object-cover" alt="">';
+          preview.innerHTML = isVideo
+            ? '<video src="/storage/' + res.data.value + '" controls muted playsinline preload="metadata" class="w-full h-full object-cover bg-black"></video>'
+            : '<img src="/storage/' + res.data.value + '" class="w-full h-full object-cover" alt="">';
         }
-        toast('Gambar diperbarui.');
+        toast(isVideo ? 'Video diperbarui.' : 'Gambar diperbarui.');
       } catch (e) {
         toast(e.message, true);
+      } finally {
+        input.disabled = false;
+        input.value = '';
       }
     });
   });
 
   document.querySelectorAll('[data-ecms-image-clear]').forEach(function (btn) {
     btn.addEventListener('click', async function () {
-      if (!confirm('Hapus gambar ini?')) return;
+      if (!confirm(btn.textContent.trim() === 'Hapus Video' ? 'Hapus video ini?' : 'Hapus gambar ini?')) return;
       try {
         await api('/admin/content/' + btn.dataset.section + '/' + btn.dataset.key, Object.assign(
           { method: 'PATCH' },

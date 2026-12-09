@@ -20,6 +20,7 @@ class UpdateContentRequest extends FormRequest
         return [
             'value' => ['nullable', 'string', 'max:20000'],
             'image' => MediaService::imageRules(false),
+            'video' => MediaService::videoRules(false),
             'clear' => ['sometimes', 'boolean'],
         ];
     }
@@ -29,6 +30,6 @@ class UpdateContentRequest extends FormRequest
      */
     public function messages(): array
     {
-        return MediaService::validationMessages();
+        return MediaService::validationMessages() + MediaService::videoValidationMessages();
     }
 }

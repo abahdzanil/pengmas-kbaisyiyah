@@ -23,7 +23,9 @@ class ContentController extends Controller
         $content = $service->update(
             $content,
             $request->input('value'),
-            $request->file('image'),
+            // A 'video' content row (the home profile video) uploads under
+            // its own field name so it gets the video rules, not the image ones.
+            $request->file($content->type === 'video' ? 'video' : 'image'),
             $request->boolean('clear')
         );
 
@@ -66,7 +68,7 @@ class ContentController extends Controller
 
         foreach ($items as $i => $item) {
             $content = $contents->get("{$item['section']}.{$item['key']}");
-            if (! $content || $content->type === 'image') {
+            if (! $content || in_array($content->type, ['image', 'video'], true)) {
                 throw ValidationException::withMessages([
                     "items.{$i}.key" => "Kolom {$item['section']}.{$item['key']} tidak dapat disimpan di sini.",
                 ]);

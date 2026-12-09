@@ -70,6 +70,30 @@
   </div>
 </section>
 
+<!-- ============ VIDEO PROFIL ============ -->
+{{-- Uploaded from Admin → Kelola Home. Browsers only autoplay video
+     that is muted, so it starts silent; the controls let visitors turn
+     the sound on. Hidden until a video has been uploaded. --}}
+@php $profileVideo = ecms('home.profile_video'); @endphp
+@if ($profileVideo)
+<section class="py-24 border-b border-sand-200">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8">
+    <div class="max-w-2xl mb-10">
+      <x-ecms.text section="home" key="video_eyebrow" tag="p" class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mb-4" />
+      <x-ecms.text section="home" key="video_title" tag="h2" class="font-extrabold text-3xl sm:text-4xl text-forest-800" />
+    </div>
+    <div class="border border-sand-300 bg-white p-3 sm:p-4">
+      <video src="{{ asset('storage/'.$profileVideo) }}"
+        class="w-full aspect-video bg-black object-contain"
+        autoplay muted loop playsinline controls preload="auto"
+        aria-label="{{ ecms('home.video_title', 'Video profil') }}">
+        Browser Anda tidak mendukung pemutaran video.
+      </video>
+    </div>
+  </div>
+</section>
+@endif
+
 <!-- ============ KEUNGGULAN ============ -->
 <section class="py-24 border-b border-sand-200">
   <div class="max-w-6xl mx-auto px-6 lg:px-8">

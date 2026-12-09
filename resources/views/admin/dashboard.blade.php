@@ -129,6 +129,9 @@
             <x-admin.field section="home" key="stat_naungan_value" label="Statistik: Naungan" />
             <x-admin.field section="home" key="stat_lokasi_value" label="Statistik: Lokasi" />
           </div>
+          <x-admin.field section="home" key="video_eyebrow" label="Video Profil — Label Kecil" />
+          <x-admin.field section="home" key="video_title" label="Video Profil — Judul" />
+          <x-admin.field section="home" key="profile_video" label="Video Profil" type="video" />
           <x-admin.field section="home" key="keunggulan_eyebrow" label="Keunggulan — Label Kecil" />
           <x-admin.field section="home" key="keunggulan_title" label="Keunggulan — Judul" />
           <x-admin.field section="home" key="about_teaser_eyebrow" label="Tentang Kami (Teaser) — Label Kecil" />
