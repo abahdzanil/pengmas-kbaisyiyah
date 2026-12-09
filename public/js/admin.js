@@ -139,30 +139,195 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  /* ---------- 3. Single-instance content images (upload immediately) ---------- */
+  /* ---------- 3. Single-instance content images/video (upload immediately) ---------- */
+
+  function formatMB(bytes) {
+    return (bytes / 1048576).toFixed(bytes < 10485760 ? 1 : 0) + ' MB';
+  }
+
+  /**
+   * POST a FormData with upload progress. fetch() can't report upload
+   * progress, so this uses XMLHttpRequest. Resolves with the JSON body;
+   * rejects with an Error whose message is ready to show the admin
+   * (in Indonesian), whatever went wrong: validation, an over-limit file
+   * refused by PHP/the web server, an expired session, a dropped
+   * connection, or a server error.
+   */
+  function uploadWithProgress(url, formData, onProgress, onXhr) {
+    return new Promise(function (resolve, reject) {
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', url);
+      xhr.setRequestHeader('X-CSRF-TOKEN', CSRF);
+      xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+      xhr.setRequestHeader('Accept', 'application/json');
+
+      xhr.upload.addEventListener('progress', function (e) {
+        if (e.lengthComputable && onProgress) onProgress(e.loaded, e.total);
+      });
+
+      xhr.addEventListener('load', function () {
+        var data = null;
+        try { data = JSON.parse(xhr.responseText); } catch (e) { /* HTML or empty body */ }
+
+        if (xhr.status >= 200 && xhr.status < 300) {
+          resolve(data || {});
+          return;
+        }
+
+        var message;
+        if (xhr.status === 422 && data && data.errors) {
+          message = Object.values(data.errors).flat().join(' ');
+        } else if (xhr.status === 413) {
+          message = 'File terlalu besar untuk diterima server. Perkecil ukuran video, atau naikkan batas upload_max_filesize dan post_max_size di pengaturan PHP hosting.';
+        } else if (xhr.status === 419) {
+          message = 'Sesi login sudah berakhir. Muat ulang halaman (F5), lalu unggah kembali.';
+        } else if (xhr.status === 401 || xhr.status === 403) {
+          message = 'Anda tidak memiliki akses. Silakan login ulang sebagai admin.';
+        } else if (xhr.status === 404) {
+          message = 'Kolom konten tidak ditemukan di database. Jalankan "php artisan migrate" di server.';
+        } else if (xhr.status === 429) {
+          message = 'Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.';
+        } else if (xhr.status === 503 || xhr.status === 504 || xhr.status === 502) {
+          message = 'Server sedang sibuk atau waktu proses habis (' + xhr.status + '). Coba lagi beberapa saat lagi, atau gunakan video yang lebih kecil.';
+        } else {
+          message = 'Terjadi kesalahan di server (' + xhr.status + '). Coba lagi; jika terus berulang, periksa storage/logs/laravel.log.';
+        }
+        reject(new Error(message));
+      });
+
+      xhr.addEventListener('error', function () {
+        reject(new Error('Koneksi terputus saat mengunggah. Periksa koneksi internet Anda, lalu coba lagi.'));
+      });
+      xhr.addEventListener('timeout', function () {
+        reject(new Error('Unggahan melebihi batas waktu. Coba lagi dengan koneksi yang lebih stabil atau video yang lebih kecil.'));
+      });
+      xhr.addEventListener('abort', function () {
+        var err = new Error('Unggahan dibatalkan.');
+        err.aborted = true;
+        reject(err);
+      });
+
+      if (onXhr) onXhr(xhr);
+      xhr.send(formData);
+    });
+  }
+
+  // While a video is uploading, warn before the admin navigates away
+  // and silently kills it.
+  var uploadsInFlight = 0;
+  window.addEventListener('beforeunload', function (e) {
+    if (uploadsInFlight > 0) {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+
   document.querySelectorAll('[data-ecms-image]').forEach(function (input) {
+    var wrap = input.closest('[data-ecms-image-field]');
+    var q = function (sel) { return wrap ? wrap.querySelector(sel) : null; };
+    var progressBox = q('[data-upload-progress]');
+    var bar = q('[data-upload-bar]');
+    var barWrap = q('[data-upload-bar-wrap]');
+    var percentEl = q('[data-upload-percent]');
+    var labelEl = q('[data-upload-label]');
+    var detailEl = q('[data-upload-detail]');
+    var cancelBtn = q('[data-upload-cancel]');
+    var messageEl = q('[data-upload-message]');
+    var currentXhr = null;
+
+    function showMessage(text, isError) {
+      if (!messageEl) return;
+      messageEl.textContent = text;
+      messageEl.className = 'max-w-md border px-3 py-2 text-xs ' +
+        (isError ? 'border-red-300 bg-red-50 text-red-800' : 'border-forest-300 bg-forest-50 text-forest-800');
+    }
+    function hideMessage() {
+      if (messageEl) messageEl.className = 'hidden';
+    }
+    function setProgress(loaded, total) {
+      var pct = total ? Math.min(100, Math.floor(loaded / total * 100)) : 0;
+      if (bar) bar.style.width = pct + '%';
+      if (barWrap) barWrap.setAttribute('aria-valuenow', pct);
+      if (percentEl) percentEl.textContent = pct + '%';
+      if (detailEl) detailEl.textContent = formatMB(loaded) + ' dari ' + formatMB(total);
+      if (pct >= 100 && labelEl) {
+        // Bytes are all sent; the server still has to store the file.
+        labelEl.textContent = 'Terkirim 100% — menyimpan di server…';
+        if (cancelBtn) cancelBtn.classList.add('hidden');
+      }
+    }
+
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', function () {
+        if (currentXhr) currentXhr.abort();
+      });
+    }
+
     input.addEventListener('change', async function () {
-      if (!input.files[0]) return;
+      var file = input.files[0];
+      if (!file) return;
       // The profile video shares this upload flow; data-upload-field
       // tells the server which validation rules apply.
       var isVideo = input.dataset.uploadField === 'video';
+      hideMessage();
+
+      // Check what we can before sending anything, so a wrong file fails
+      // in a second instead of after a multi-minute upload.
+      if (input.dataset.allowedExt) {
+        var ext = (file.name.split('.').pop() || '').toLowerCase();
+        if (input.dataset.allowedExt.split(',').indexOf(ext) === -1) {
+          showMessage('Format "' + file.name + '" tidak didukung. Gunakan ' + input.dataset.allowedLabel + '.', true);
+          input.value = '';
+          return;
+        }
+      }
+      if (input.dataset.maxBytes && file.size > Number(input.dataset.maxBytes)) {
+        showMessage('Ukuran video ' + formatMB(file.size) + ' melebihi batas ' + input.dataset.maxLabel + '. Perkecil (kompres) video terlebih dahulu.', true);
+        input.value = '';
+        return;
+      }
+      if (file.size === 0) {
+        showMessage('File kosong (0 byte). Pilih file lain.', true);
+        input.value = '';
+        return;
+      }
+
       var fd = new FormData();
-      fd.append(isVideo ? 'video' : 'image', input.files[0]);
+      fd.append(isVideo ? 'video' : 'image', file);
       fd.append('_method', 'PATCH');
       input.disabled = true;
-      if (isVideo) toast('Mengunggah video, mohon tunggu…');
+      uploadsInFlight++;
+
+      if (progressBox) {
+        progressBox.classList.remove('hidden');
+        if (labelEl) labelEl.textContent = 'Mengunggah ' + file.name + '…';
+        if (cancelBtn) cancelBtn.classList.remove('hidden');
+        setProgress(0, file.size);
+      }
+
       try {
-        var res = await api('/admin/content/' + input.dataset.section + '/' + input.dataset.key, { method: 'POST', body: fd });
-        var preview = input.closest('[data-ecms-image-field]')?.querySelector('[data-ecms-image-preview]');
+        var res = await uploadWithProgress(
+          '/admin/content/' + input.dataset.section + '/' + input.dataset.key,
+          fd,
+          progressBox ? setProgress : null,
+          function (xhr) { currentXhr = xhr; }
+        );
+        var preview = q('[data-ecms-image-preview]');
         if (preview && res.data && res.data.value) {
           preview.innerHTML = isVideo
             ? '<video src="/storage/' + res.data.value + '" controls muted playsinline preload="metadata" class="w-full h-full object-cover bg-black"></video>'
             : '<img src="/storage/' + res.data.value + '" class="w-full h-full object-cover" alt="">';
         }
-        toast(isVideo ? 'Video diperbarui.' : 'Gambar diperbarui.');
+        var done = isVideo ? 'Video berhasil diunggah dan sudah tampil di halaman Home.' : 'Gambar diperbarui.';
+        showMessage(done, false);
+        toast(isVideo ? 'Video berhasil diunggah.' : done);
       } catch (e) {
-        toast(e.message, true);
+        showMessage(e.aborted ? 'Unggahan dibatalkan. Video sebelumnya tidak berubah.' : 'Gagal mengunggah: ' + e.message, !e.aborted);
+        toast(e.message, !e.aborted);
       } finally {
+        currentXhr = null;
+        uploadsInFlight--;
+        if (progressBox) progressBox.classList.add('hidden');
         input.disabled = false;
         input.value = '';
       }

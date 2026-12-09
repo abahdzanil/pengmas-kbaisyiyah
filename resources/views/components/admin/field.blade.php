@@ -39,8 +39,28 @@
       </div>
       <input type="file" accept="video/mp4,video/webm"
         data-ecms-image data-upload-field="video" data-section="{{ $section }}" data-key="{{ $key }}"
-        class="block w-full text-xs file:mr-3 file:py-2 file:px-3 file:border-0 file:bg-forest-700 file:text-sand-50 file:text-xs file:font-semibold file:uppercase">
+        data-max-bytes="{{ \App\Services\MediaService::VIDEO_MAX_KILOBYTES * 1024 }}"
+        data-max-label="{{ \App\Services\MediaService::videoMaxLabel() }}"
+        data-allowed-ext="{{ implode(',', \App\Services\MediaService::VIDEO_MIMES) }}"
+        data-allowed-label="{{ \App\Services\MediaService::videoAllowedLabel() }}"
+        class="block w-full text-xs file:mr-3 file:py-2 file:px-3 file:border-0 file:bg-forest-700 file:text-sand-50 file:text-xs file:font-semibold file:uppercase disabled:opacity-50">
       <p class="text-[11px] text-ink/50">{{ \App\Services\MediaService::videoHint() }} Video diputar otomatis tanpa suara di halaman Home.</p>
+
+      {{-- Upload progress + result, driven by public/js/admin.js (uploadWithProgress). --}}
+      <div class="hidden max-w-md border border-sand-300 bg-white p-3 space-y-2" data-upload-progress aria-live="polite">
+        <div class="flex items-center justify-between gap-3 text-xs">
+          <span class="font-semibold text-forest-800" data-upload-label>Mengunggah video…</span>
+          <span class="font-bold tabular-nums text-forest-800" data-upload-percent>0%</span>
+        </div>
+        <div class="h-2.5 w-full bg-sand-200 overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-upload-bar-wrap>
+          <div class="h-full w-0 bg-forest-700 transition-[width] duration-200" data-upload-bar></div>
+        </div>
+        <div class="flex items-center justify-between gap-3 text-[11px] text-ink/60">
+          <span class="tabular-nums" data-upload-detail></span>
+          <button type="button" class="font-semibold uppercase tracking-wide text-red-700 hover:underline" data-upload-cancel>Batalkan</button>
+        </div>
+      </div>
+      <div class="hidden max-w-md border px-3 py-2 text-xs" role="alert" data-upload-message></div>
       @if ($current)
         <button type="button" data-ecms-image-clear data-section="{{ $section }}" data-key="{{ $key }}"
           class="text-[11px] font-semibold uppercase tracking-wide text-ink/50 hover:text-red-700">Hapus Video</button>
