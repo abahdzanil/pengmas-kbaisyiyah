@@ -7,21 +7,21 @@
     <p class="text-xs text-ink/45 mb-5">
       <a href="{{ route('home') }}" class="hover:text-forest-700">Home</a> /
       <a href="{{ route('about') }}" class="hover:text-forest-700">About Us</a> /
-      <a href="{{ route('about.sdm') }}" class="hover:text-forest-700">Sumber Daya Manusia</a> /
+      <a href="{{ route('about.sdm') }}" class="hover:text-forest-700">Guru</a> /
       <span class="text-forest-700">{{ $member->name }}</span>
     </p>
 
     <div class="flex flex-col sm:flex-row items-center sm:items-end gap-6">
       @if ($member->photo_path)
-        <img src="{{ asset('storage/'.$member->photo_path) }}" alt="{{ $member->name }}" class="w-28 h-28 rounded-full object-cover border border-sand-300 shrink-0">
+        <img src="{{ asset('storage/'.$member->photo_path) }}" alt="{{ $member->name }}" class="w-40 h-40 sm:w-48 sm:h-48 rounded-full object-cover border-4 border-sand-100 shadow-sm shrink-0">
       @else
-        <div class="w-28 h-28 rounded-full bg-forest-100 border border-forest-200 text-forest-700 flex items-center justify-center text-2xl font-bold shrink-0">
+        <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-forest-100 border border-forest-200 text-forest-700 flex items-center justify-center text-4xl font-bold shrink-0">
           {{ $member->initials }}
         </div>
       @endif
       <div class="text-center sm:text-left">
         <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mb-2">{{ $member->role }}</p>
-        <h1 class="font-extrabold text-3xl sm:text-4xl text-forest-800">{{ $member->name }}</h1>
+        <h1 class="font-extrabold text-3xl sm:text-5xl text-forest-800">{{ $member->name }}</h1>
       </div>
     </div>
   </div>
@@ -51,7 +51,7 @@
 
     <a href="{{ route('about.sdm') }}" class="inline-flex items-center gap-2 mt-12 text-forest-700 hover:text-forest-500 text-sm font-semibold uppercase tracking-wide">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-      Kembali ke Sumber Daya Manusia
+      Kembali ke Daftar Guru
     </a>
   </div>
 </section>

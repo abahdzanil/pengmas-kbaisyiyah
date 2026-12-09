@@ -78,12 +78,12 @@
     <div class="border border-sand-300 bg-white p-10 sm:p-14 grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-8">
         <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mb-4">Tenaga Pendidik</p>
-        <h2 class="font-extrabold text-2xl sm:text-3xl text-forest-800 mb-3">Kenali Sumber Daya Manusia Kami</h2>
-        <p class="text-[15px] text-ink/70 max-w-xl">Lihat daftar tenaga pendidik dan staf yang mendampingi tumbuh kembang anak di KB &apos;Aisyiyah 2 Dau.</p>
+        <h2 class="font-extrabold text-2xl sm:text-3xl text-forest-800 mb-3">Kenali Guru Kami</h2>
+        <p class="text-[15px] text-ink/70 max-w-xl">Lihat daftar guru yang mendampingi tumbuh kembang anak di KB &apos;Aisyiyah 2 Dau.</p>
       </div>
       <div class="lg:col-span-4 flex lg:justify-end">
         <a href="{{ route('about.sdm') }}" class="inline-flex items-center gap-2 bg-forest-700 hover:bg-forest-800 text-sand-50 text-sm font-semibold uppercase tracking-wide px-7 py-3.5 rounded-sm transition-colors">
-          Lihat Sumber Daya Manusia
+          Lihat Guru
         </a>
       </div>
     </div>

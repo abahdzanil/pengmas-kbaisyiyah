@@ -104,7 +104,7 @@ return [
 
         'staff' => [
             'model' => StaffMember::class,
-            'label' => 'Staf & Tenaga Pendidik (SDM)',
+            'label' => 'Daftar Guru',
             'label_field' => 'name',
             'has_status' => true,
             'has_sort' => true,

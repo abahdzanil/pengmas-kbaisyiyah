@@ -61,7 +61,7 @@ class PublicPagesTest extends TestCase
         $response = $this->get('/');
 
         $response->assertSee('Struktur Organisasi');
-        $response->assertSee('Sumber Daya Manusia');
+        $response->assertSee('Guru');
         $response->assertSee('Artikel');
     }
 

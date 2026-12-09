@@ -184,7 +184,7 @@ class EcmsSeeder extends Seeder
     private function seedSdmContent(): void
     {
         $this->putSection('sdm', [
-            'page_title' => ['Sumber Daya Manusia', 'text'],
+            'page_title' => ['Guru', 'text'],
             'intro_text' => ['Tenaga pendidik kami telah mengikuti pelatihan PAUD dan memahami tahap tumbuh kembang anak usia 2–4 tahun.', 'richtext'],
         ]);
 

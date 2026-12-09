@@ -31,7 +31,7 @@
             'home' => 'Kelola Home',
             'about' => 'Kelola About Us',
             'struktur' => 'Kelola Struktur Organisasi',
-            'sdm' => 'Kelola Sumber Daya Manusia',
+            'sdm' => 'Kelola Guru',
             'gallery' => 'Kelola Gallery',
             'artikel' => 'Kelola Artikel',
             'contact' => 'Kelola Contact',

@@ -25,7 +25,7 @@
         <div id="aboutDropdownPanel" class="hidden absolute left-0 top-full mt-3 w-72 bg-sand-50 border border-sand-200 shadow-lg py-2">
           <a href="{{ route('about') }}" class="block px-5 py-3 text-[13px] normal-case font-semibold tracking-normal text-forest-800 hover:bg-sand-100">About KB &apos;Aisyiyah 2 Dau</a>
           <a href="{{ route('about.struktur-organisasi') }}" class="block px-5 py-3 text-[13px] normal-case font-semibold tracking-normal text-forest-800 hover:bg-sand-100">Struktur Organisasi</a>
-          <a href="{{ route('about.sdm') }}" class="block px-5 py-3 text-[13px] normal-case font-semibold tracking-normal text-forest-800 hover:bg-sand-100">Sumber Daya Manusia</a>
+          <a href="{{ route('about.sdm') }}" class="block px-5 py-3 text-[13px] normal-case font-semibold tracking-normal text-forest-800 hover:bg-sand-100">Guru</a>
         </div>
       </div>
 
@@ -55,7 +55,7 @@
         <div id="mobileAboutPanel" class="hidden pb-3 pl-4 flex flex-col gap-1 normal-case font-medium text-[13px]">
           <a href="{{ route('about') }}" class="py-2">About KB &apos;Aisyiyah 2 Dau</a>
           <a href="{{ route('about.struktur-organisasi') }}" class="py-2">Struktur Organisasi</a>
-          <a href="{{ route('about.sdm') }}" class="py-2">Sumber Daya Manusia</a>
+          <a href="{{ route('about.sdm') }}" class="py-2">Guru</a>
         </div>
       </div>
 
