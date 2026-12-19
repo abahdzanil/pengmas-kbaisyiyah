@@ -118,7 +118,14 @@ document.addEventListener('DOMContentLoaded', function () {
       lightboxImage.src = card.getAttribute('data-lightbox-src');
       lightboxImage.alt = card.getAttribute('data-lightbox-caption') || '';
       lightboxText.textContent = card.getAttribute('data-lightbox-caption') || '';
-      lightboxDetail.href = card.getAttribute('data-lightbox-detail-url') || '#';
+      var detailUrl = card.getAttribute('data-lightbox-detail-url');
+      if (detailUrl) {
+        lightboxDetail.setAttribute('href', detailUrl);
+        lightboxDetail.removeAttribute('aria-disabled');
+      } else {
+        lightboxDetail.setAttribute('href', '#');
+        lightboxDetail.setAttribute('aria-disabled', 'true');
+      }
       lightbox.classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
       lightbox.querySelector('[data-lightbox-close]').focus();

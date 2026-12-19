@@ -59,7 +59,7 @@
     {{-- Lightbox: dibuka saat kartu galeri diklik (lihat public/js/app.js) --}}
     <div id="galleryLightbox" class="hidden fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
       <div data-lightbox-backdrop class="absolute inset-0 bg-ink/80"></div>
-      <div class="relative h-full flex items-center justify-center p-4 sm:p-8">
+      <div class="relative z-10 h-full flex items-center justify-center p-4 sm:p-8">
         <button type="button" data-lightbox-close aria-label="Tutup"
           class="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 flex items-center justify-center text-sand-50/70 hover:text-sand-50 text-3xl leading-none">&times;</button>
         <figure class="max-w-4xl w-full">
