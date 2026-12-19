@@ -46,6 +46,8 @@ class OfficialKbAisyiyahDataSeeder extends Seeder
             'phone_secondary' => null,
             'phone_secondary_name' => null,
             'email' => 'assakinah1dau@yahoo.com',
+            'instagram_handle' => '@kb_aisyiyah2.dau',
+            'instagram_url' => 'https://www.instagram.com/kb_aisyiyah2.dau/',
             'maps_embed_url' => 'https://www.google.com/maps?q=KB%20Aisyiyah%202%20Dau%2C%20Mulyoagung%2C%20Malang&output=embed',
             'operational_hours' => 'Senin–Jumat, 08.00–15.00 WIB',
         ]);

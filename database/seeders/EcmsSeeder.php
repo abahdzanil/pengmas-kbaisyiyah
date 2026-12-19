@@ -69,8 +69,8 @@ class EcmsSeeder extends Seeder
             'phone_secondary_name' => null,
             // Isi email resmi melalui Admin → Kelola Contact.
             'email' => null,
-            'instagram_handle' => '@kbaisyiyah2dau',
-            'instagram_url' => 'https://www.instagram.com/kbaisyiyah2dau/',
+            'instagram_handle' => '@kb_aisyiyah2.dau',
+            'instagram_url' => 'https://www.instagram.com/kb_aisyiyah2.dau/',
             'maps_embed_url' => 'https://www.google.com/maps?q=KB%20Aisyiyah%202%20Dau%20Malang&output=embed',
             'operational_hours' => 'Senin – Jumat, 08.00 – 15.00 WIB',
         ]);

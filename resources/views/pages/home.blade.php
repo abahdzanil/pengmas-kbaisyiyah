@@ -257,6 +257,55 @@
   </div>
 </section>
 
+<!-- ============ MEDIA SOSIAL ============ -->
+<section class="py-24 border-b border-sand-200" aria-labelledby="social-media-title">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8">
+    <div class="max-w-2xl mb-12">
+      <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mb-4">Ikuti Kegiatan Kami</p>
+      <h2 id="social-media-title" class="font-extrabold text-3xl sm:text-4xl text-forest-800">Cerita Sekolah di Media Sosial</h2>
+      <p class="text-[15px] text-ink/70 mt-4">Lihat unggahan Instagram dan putar video dari kanal YouTube KB 'Aisyiyah 2 Dau.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8 items-start">
+      <article class="border border-sand-300 bg-white p-6 sm:p-8">
+        <div class="flex items-center justify-between gap-4 mb-5">
+          <h3 class="font-bold text-lg text-forest-800">Instagram</h3>
+          <a href="https://www.instagram.com/kb_aisyiyah2.dau/" target="_blank" rel="noopener noreferrer"
+            class="text-xs font-semibold uppercase tracking-wide text-forest-700 hover:text-forest-500">@kb_aisyiyah2.dau ↗</a>
+        </div>
+        <div class="overflow-x-auto flex justify-center">
+          <blockquote class="instagram-media"
+            data-instgrm-permalink="https://www.instagram.com/kb_aisyiyah2.dau/"
+            data-instgrm-version="14"
+            style="background:#fff;border:0;border-radius:4px;box-shadow:0 1px 8px rgba(0,0,0,.12);margin:0 auto;max-width:540px;min-width:326px;padding:0;width:100%;">
+            <a href="https://www.instagram.com/kb_aisyiyah2.dau/" target="_blank" rel="noopener noreferrer">Lihat postingan terbaru di Instagram</a>
+          </blockquote>
+        </div>
+        <script async src="https://www.instagram.com/embed.js"></script>
+      </article>
+
+      <article class="border border-sand-300 bg-white p-6 sm:p-8">
+        <div class="flex items-center justify-between gap-4 mb-5">
+          <h3 class="font-bold text-lg text-forest-800">Video YouTube</h3>
+          <a href="https://www.youtube.com/@KB_Aisyiyah2Dau" target="_blank" rel="noopener noreferrer"
+            class="text-xs font-semibold uppercase tracking-wide text-forest-700 hover:text-forest-500">Kunjungi kanal ↗</a>
+        </div>
+        <div class="aspect-video overflow-hidden bg-ink">
+          <iframe
+            src="https://www.youtube.com/embed?listType=user_uploads&amp;list=KB_Aisyiyah2Dau&amp;hl=id&amp;rel=0"
+            title="Video dari kanal YouTube KB Aisyiyah 2 Dau"
+            class="w-full h-full"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+        </div>
+        <p class="text-sm text-ink/60 mt-4">Pilih video pada pemutar untuk melihat unggahan dari kanal sekolah.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ============ CONTACT CTA ============ -->
 <section class="py-24">
   <div class="max-w-6xl mx-auto px-6 lg:px-8">
