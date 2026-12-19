@@ -32,6 +32,7 @@ class OfficialKbAisyiyahDataSeeder extends Seeder
         $this->seedExtracurriculars();
         $this->seedTestimonials();
         $this->seedGallery();
+        $this->call(AdditionalGalleryProgramsSeeder::class);
     }
 
     private function seedSiteProfile(): void
