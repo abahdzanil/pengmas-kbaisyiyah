@@ -104,7 +104,7 @@ class OfficialKbAisyiyahDataSeeder extends Seeder
         $this->putSection('struktur_organisasi', [
             'page_title' => ['Struktur Organisasi Sekolah', 'text'],
             'intro_text' => ["Susunan pengelola KB 'Aisyiyah 2 Dau berdasarkan dokumen struktur organisasi sekolah.", 'richtext'],
-            'struktur_image' => ['ecms/organization/struktur-organisasi.webp', 'image'],
+            'struktur_image' => ['ecms/organization/struktur-organisasi-revisi.webp', 'image'],
             'image_caption' => ['Struktur organisasi KB Aisyiyah 2 Dau.', 'text'],
             'members_title' => ['Susunan Pengelola', 'text'],
         ]);
