@@ -273,15 +273,16 @@
           <a href="https://www.instagram.com/kb_aisyiyah2.dau/" target="_blank" rel="noopener noreferrer"
             class="text-xs font-semibold uppercase tracking-wide text-forest-700 hover:text-forest-500">@kb_aisyiyah2.dau ↗</a>
         </div>
-        <div class="overflow-x-auto flex justify-center">
-          <blockquote class="instagram-media"
-            data-instgrm-permalink="https://www.instagram.com/kb_aisyiyah2.dau/"
-            data-instgrm-version="14"
-            style="background:#fff;border:0;border-radius:4px;box-shadow:0 1px 8px rgba(0,0,0,.12);margin:0 auto;max-width:540px;min-width:326px;padding:0;width:100%;">
-            <a href="https://www.instagram.com/kb_aisyiyah2.dau/" target="_blank" rel="noopener noreferrer">Lihat postingan terbaru di Instagram</a>
-          </blockquote>
+        <div class="mx-auto max-w-[540px] overflow-hidden border border-sand-200 bg-white">
+          <iframe
+            src="https://www.instagram.com/kb_aisyiyah2.dau/embed/"
+            title="Galeri postingan Instagram KB Aisyiyah 2 Dau"
+            class="h-[640px] w-full"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowtransparency="true"></iframe>
         </div>
-        <script async src="https://www.instagram.com/embed.js"></script>
+        <p class="text-sm text-ink/60 mt-4">Geser dan pilih unggahan pada galeri Instagram untuk melihat postingan.</p>
       </article>
 
       <article class="border border-sand-300 bg-white p-6 sm:p-8">
@@ -290,17 +291,35 @@
           <a href="https://www.youtube.com/@KB_Aisyiyah2Dau" target="_blank" rel="noopener noreferrer"
             class="text-xs font-semibold uppercase tracking-wide text-forest-700 hover:text-forest-500">Kunjungi kanal ↗</a>
         </div>
+        @php($featuredYoutubeVideo = $youtubeVideos[0])
         <div class="aspect-video overflow-hidden bg-ink">
           <iframe
-            src="https://www.youtube.com/embed?listType=user_uploads&amp;list=KB_Aisyiyah2Dau&amp;hl=id&amp;rel=0"
-            title="Video dari kanal YouTube KB Aisyiyah 2 Dau"
+            data-youtube-player
+            src="https://www.youtube.com/embed/{{ $featuredYoutubeVideo['id'] }}?hl=id&amp;rel=0"
+            title="{{ $featuredYoutubeVideo['title'] }}"
             class="w-full h-full"
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen></iframe>
         </div>
-        <p class="text-sm text-ink/60 mt-4">Pilih video pada pemutar untuk melihat unggahan dari kanal sekolah.</p>
+        <div class="grid grid-cols-2 gap-3 mt-4">
+          @foreach ($youtubeVideos as $index => $video)
+            <button type="button"
+              data-youtube-video
+              data-youtube-video-id="{{ $video['id'] }}"
+              data-youtube-title="{{ $video['title'] }}"
+              aria-pressed="{{ $index === 0 ? 'true' : 'false' }}"
+              class="group overflow-hidden border {{ $index === 0 ? 'border-forest-700 ring-2 ring-forest-700' : 'border-sand-300' }} bg-white text-left transition hover:border-forest-600">
+              <span class="block aspect-video overflow-hidden bg-sand-100">
+                <img src="https://i.ytimg.com/vi/{{ $video['id'] }}/mqdefault.jpg"
+                  alt="" loading="lazy" class="h-full w-full object-cover transition group-hover:scale-105">
+              </span>
+              <span class="block p-3 text-xs font-semibold leading-relaxed text-forest-800">{{ $video['title'] }}</span>
+            </button>
+          @endforeach
+        </div>
+        <p class="text-sm text-ink/60 mt-4">Pilih video untuk memutarnya pada pemutar di atas.</p>
       </article>
     </div>
   </div>

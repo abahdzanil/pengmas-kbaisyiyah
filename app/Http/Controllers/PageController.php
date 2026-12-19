@@ -14,10 +14,15 @@ use App\Models\Photo;
 use App\Models\Program;
 use App\Models\StaffMember;
 use App\Models\Testimonial;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
 use Illuminate\View\View;
+use Throwable;
 
 class PageController extends Controller
 {
+    private const YOUTUBE_CHANNEL_ID = 'UCUERi7cxbJZAxzwcOIrbTBw';
+
     public function home(): View
     {
         return view('pages.home', [
@@ -27,7 +32,59 @@ class PageController extends Controller
             'activityPhoto' => $this->activityCardPhoto(),
             'testimonials' => Testimonial::published()->ordered()->get(),
             'programs' => Program::published()->ordered()->take(3)->get(),
+            'youtubeVideos' => $this->recentYouTubeVideos(),
         ]);
+    }
+
+    /** @return list<array{id: string, title: string, published_at: string}> */
+    private function recentYouTubeVideos(): array
+    {
+        return Cache::remember('home.youtube.uploads.'.self::YOUTUBE_CHANNEL_ID, now()->addHours(6), function (): array {
+            $fallback = [[
+                'id' => 'lNEIEANHffo',
+                'title' => 'Outing Class ke Dinas Pemadam Kebakaran dan Penyelamatan Kota Batu',
+                'published_at' => '',
+            ]];
+
+            try {
+                $response = Http::timeout(4)->get('https://www.youtube.com/feeds/videos.xml', [
+                    'channel_id' => self::YOUTUBE_CHANNEL_ID,
+                ]);
+
+                if (! $response->successful()) {
+                    return $fallback;
+                }
+
+                $feed = @simplexml_load_string($response->body());
+                if (! $feed instanceof \SimpleXMLElement) {
+                    return $fallback;
+                }
+
+                $videos = [];
+                foreach ($feed->children('http://www.w3.org/2005/Atom')->entry as $entry) {
+                    $videoId = (string) $entry->children('http://www.youtube.com/xml/schemas/2015')->videoId;
+
+                    if (! preg_match('/^[A-Za-z0-9_-]{11}$/', $videoId)) {
+                        continue;
+                    }
+
+                    $atom = $entry->children('http://www.w3.org/2005/Atom');
+                    $videos[] = [
+                        'id' => $videoId,
+                        'title' => (string) $atom->title,
+                        'published_at' => (string) $atom->published,
+                    ];
+
+                    if (count($videos) === 4) {
+                        break;
+                    }
+                }
+
+                return $videos ?: $fallback;
+            } catch (Throwable) {
+                return $fallback;
+            }
+        });
     }
 
     /**

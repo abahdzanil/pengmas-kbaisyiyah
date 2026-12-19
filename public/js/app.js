@@ -105,7 +105,30 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* ---------- 6. Lightbox galeri (gallery.blade.php) ---------- */
+  /* ---------- 6. Pilih video YouTube di beranda ---------- */
+  var youtubePlayer = document.querySelector('[data-youtube-player]');
+  if (youtubePlayer) {
+    document.querySelectorAll('[data-youtube-video]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var videoId = button.getAttribute('data-youtube-video-id');
+        if (!videoId) return;
+
+        youtubePlayer.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&hl=id&rel=0';
+        youtubePlayer.title = button.getAttribute('data-youtube-title') || 'Video KB Aisyiyah 2 Dau';
+
+        document.querySelectorAll('[data-youtube-video]').forEach(function (videoButton) {
+          var isSelected = videoButton === button;
+          videoButton.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          videoButton.classList.toggle('border-forest-700', isSelected);
+          videoButton.classList.toggle('ring-2', isSelected);
+          videoButton.classList.toggle('ring-forest-700', isSelected);
+          videoButton.classList.toggle('border-sand-300', !isSelected);
+        });
+      });
+    });
+  }
+
+  /* ---------- 7. Lightbox galeri (gallery.blade.php) ---------- */
   var lightbox = document.getElementById('galleryLightbox');
   if (lightbox) {
     var lightboxImage = lightbox.querySelector('[data-lightbox-image]');
