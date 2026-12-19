@@ -14,11 +14,17 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PageController::class, 'home'])->name('home');
 
 Route::get('/about', [PageController::class, 'about'])->name('about');
+Route::get('/fasilitas/{facility}', [PageController::class, 'facilityShow'])->name('facilities.show');
 Route::get('/about/struktur-organisasi', [PageController::class, 'strukturOrganisasi'])->name('about.struktur-organisasi');
 Route::get('/about/sumber-daya-manusia', [PageController::class, 'sdm'])->name('about.sdm');
 Route::get('/about/sumber-daya-manusia/{staff}', [PageController::class, 'sdmShow'])->name('about.sdm.show');
 
+Route::get('/program', [PageController::class, 'program'])->name('program');
+Route::get('/program/{program}', [PageController::class, 'programShow'])->name('program.show');
+Route::get('/daycare', [PageController::class, 'daycare'])->name('daycare');
+
 Route::get('/gallery', [PageController::class, 'gallery'])->name('gallery');
+Route::get('/gallery/{photo}', [PageController::class, 'galleryShow'])->name('gallery.show');
 
 Route::get('/artikel', [ArticleController::class, 'index'])->name('artikel.index');
 Route::get('/artikel/{article}', [ArticleController::class, 'show'])->name('artikel.show');

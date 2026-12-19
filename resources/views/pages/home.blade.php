@@ -85,7 +85,7 @@
     <div class="border border-sand-300 bg-white p-3 sm:p-4">
       <video src="{{ asset('storage/'.$profileVideo) }}"
         class="w-full aspect-video bg-black object-contain"
-        autoplay muted loop playsinline controls preload="auto"
+        muted playsinline controls preload="metadata"
         aria-label="{{ ecms('home.video_title', 'Video profil') }}">
         Browser Anda tidak mendukung pemutaran video.
       </video>
@@ -113,6 +113,40 @@
     </div>
   </div>
 </section>
+
+<!-- ============ FASILITAS SEKOLAH ============ -->
+@if ($facilities->isNotEmpty())
+<section id="fasilitas" class="py-24 border-b border-sand-200 bg-sand-100/60">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-6 mb-14">
+      <div class="max-w-2xl">
+        <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mb-4">Lingkungan Sekolah</p>
+        <h2 class="font-extrabold text-3xl sm:text-4xl text-forest-800">Fasilitas KB 'Aisyiyah 2 Dau</h2>
+        <p class="text-sm leading-relaxed text-ink/70 mt-4">Kenali sarana belajar dan lingkungan sekolah melalui informasi serta dokumentasi yang tersedia.</p>
+      </div>
+      <a href="{{ route('about') }}" class="inline-flex items-center gap-2 border border-forest-700 text-forest-800 hover:bg-forest-700 hover:text-sand-50 text-sm font-semibold uppercase tracking-wide px-6 py-3 rounded-sm transition-colors shrink-0">
+        Tentang Sekolah
+      </a>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      @foreach ($facilities as $facility)
+        <a href="{{ route('facilities.show', $facility) }}" class="group block border border-sand-300 bg-white hover:border-forest-600 transition-colors">
+          @if ($facility->image_path)
+            <div class="aspect-[4/3] overflow-hidden bg-sand-100">
+              <img src="{{ asset('storage/'.$facility->image_path) }}" alt="{{ $facility->title }}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+            </div>
+          @endif
+          <div class="p-6">
+            <h3 class="font-bold text-forest-800 group-hover:text-forest-600">{{ $facility->title }}</h3>
+            <p class="text-sm leading-relaxed text-ink/70 mt-2">{{ $facility->description }}</p>
+            <span class="inline-flex items-center gap-2 mt-4 text-[11px] font-semibold uppercase tracking-wide text-forest-700">Lihat Detail <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+      @endforeach
+    </div>
+  </div>
+</section>
+@endif
 
 <!-- ============ ABOUT TEASER ============ -->
 <section class="py-24 border-b border-sand-200 bg-forest-800 text-sand-50">
@@ -172,6 +206,32 @@
     @endif
   </div>
 </section>
+
+<!-- ============ PROGRAM TEASER ============ -->
+@if ($programs->isNotEmpty())
+<section class="py-24 border-b border-sand-200">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-6 mb-14">
+      <div class="max-w-xl">
+        <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mb-4">Pendampingan Tumbuh Kembang</p>
+        <h2 class="font-extrabold text-3xl sm:text-4xl text-forest-800">Program Unggulan untuk Si Kecil</h2>
+      </div>
+      <a href="{{ route('program') }}" class="inline-flex items-center gap-2 border border-forest-700 text-forest-800 hover:bg-forest-700 hover:text-sand-50 text-sm font-semibold uppercase tracking-wide px-6 py-3 rounded-sm transition-colors shrink-0">
+        Lihat Semua Program
+      </a>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-6">
+      @foreach ($programs as $program)
+        <a href="{{ route('program.show', $program) }}" class="group border border-sand-300 bg-white p-7 block hover:border-forest-600 transition-colors">
+          <h3 class="font-bold text-forest-800 mb-2 group-hover:text-forest-600 transition-colors">{{ $program->title }}</h3>
+          <p class="text-sm leading-relaxed text-ink/70">{{ \Illuminate\Support\Str::limit($program->description, 140) }}</p>
+          <span class="inline-flex items-center gap-2 mt-4 text-[11px] font-semibold uppercase tracking-wide text-forest-700">Baca Selengkapnya <span aria-hidden="true">&rarr;</span></span>
+        </a>
+      @endforeach
+    </div>
+  </div>
+</section>
+@endif
 
 <!-- ============ GALLERY TEASER ============ -->
 <section class="py-24 border-b border-sand-200">

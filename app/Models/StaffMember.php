@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable(['name', 'role', 'photo_path', 'initials', 'sort_order', 'status'])]
+#[Fillable(['name', 'role', 'bio', 'joined_year', 'photo_path', 'initials', 'sort_order', 'status'])]
 class StaffMember extends Model
 {
     /** @use HasFactory<StaffMemberFactory> */
@@ -17,6 +17,11 @@ class StaffMember extends Model
     public function educationHistories()
     {
         return $this->hasMany(EducationHistory::class);
+    }
+
+    public function trainings()
+    {
+        return $this->hasMany(StaffTraining::class);
     }
 
     public function scopePublished($query)

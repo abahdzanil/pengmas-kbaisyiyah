@@ -26,20 +26,30 @@
             <p class="text-sm text-ink/70">{{ $settings->address }}</p>
           </div>
         </li>
-        <li class="flex gap-4">
-          <x-icon name="phone" :size="20" stroke="#2f5d40" :stroke-width="'1.6'" class="shrink-0 mt-0.5" />
-          <div>
-            <p class="text-sm font-semibold text-forest-800 mb-0.5">WhatsApp / Telepon</p>
-            <p class="text-sm text-ink/70">{{ $settings->phone }}</p>
-          </div>
-        </li>
-        <li class="flex gap-4">
+        @if ($settings->phone || $settings->phone_secondary)
+          <li class="flex gap-4">
+            <x-icon name="phone" :size="20" stroke="#2f5d40" :stroke-width="'1.6'" class="shrink-0 mt-0.5" />
+            <div>
+              <p class="text-sm font-semibold text-forest-800 mb-0.5">WhatsApp / Telepon</p>
+              @if ($settings->phone)
+                <p class="text-sm text-ink/70">{{ $settings->phone }}@if ($settings->phone_name) <span class="text-ink/50">({{ $settings->phone_name }})</span>@endif</p>
+              @endif
+              @if ($settings->phone_secondary)
+                <p class="text-sm text-ink/70 mt-1">{{ $settings->phone_secondary }}@if ($settings->phone_secondary_name) <span class="text-ink/50">({{ $settings->phone_secondary_name }})</span>@endif</p>
+              @endif
+            </div>
+          </li>
+        @endif
+        @if ($settings->email)
+          <li class="flex gap-4">
           <x-icon name="email" :size="20" stroke="#2f5d40" :stroke-width="'1.6'" class="shrink-0 mt-0.5" />
           <div>
             <p class="text-sm font-semibold text-forest-800 mb-0.5">Email</p>
-            <p class="text-sm text-ink/70">{{ $settings->email }}</p>
+            <a href="mailto:{{ $settings->email }}" class="text-sm text-forest-700 underline underline-offset-2 hover:text-forest-500">{{ $settings->email }}</a>
+            <p class="text-xs text-ink/50 mt-1">Untuk pertanyaan yang panjang atau rinci, silakan kirim melalui email.</p>
           </div>
-        </li>
+          </li>
+        @endif
         <li class="flex gap-4">
           <x-icon name="instagram" :size="20" stroke="#2f5d40" :stroke-width="'1.6'" class="shrink-0 mt-0.5" />
           <div>
@@ -55,6 +65,14 @@
           </div>
         </li>
       </ul>
+
+      @if ($settings->email)
+        <div class="flex flex-wrap gap-3">
+          <a href="mailto:{{ $settings->email }}" class="inline-flex items-center gap-2 bg-forest-700 hover:bg-forest-800 text-sand-50 text-sm font-semibold uppercase tracking-wide px-6 py-3 rounded-sm transition-colors">
+            Kirim Email
+          </a>
+        </div>
+      @endif
 
       <!-- @if ($waNumber)
         <div class="flex flex-wrap gap-3">

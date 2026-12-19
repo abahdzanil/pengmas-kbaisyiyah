@@ -3,10 +3,14 @@
 use App\Models\Article;
 use App\Models\DevelopmentAspect;
 use App\Models\Facility;
+use App\Models\DaycareStep;
+use App\Models\Extracurricular;
 use App\Models\Feature;
 use App\Models\GalleryCategory;
 use App\Models\MissionPoint;
+use App\Models\OrganizationMember;
 use App\Models\Photo;
+use App\Models\Program;
 use App\Models\StaffMember;
 use App\Models\Testimonial;
 
@@ -19,7 +23,7 @@ use App\Models\Testimonial;
  *   3. one entry here.
  * No changes to AdminCollectionController itself. See docs/ECMS.md.
  *
- * Field shape: ['name' => string, 'type' => text|textarea|number|boolean|date|select|image|repeater, 'rules' => array, 'options' => ?array, 'options_using' => ?[Class, 'staticMethod']]
+ * Field shape: ['name' => string, 'type' => text|textarea|richtext|number|boolean|date|select|image|repeater, 'rules' => array, 'options' => ?array, 'options_using' => ?[Class, 'staticMethod']]
  *
  * Dynamic select options must use 'options_using' (a [class, method] pair),
  * never a closure — closures break `php artisan config:cache` / `optimize`.
@@ -91,7 +95,61 @@ return [
 
         'facilities' => [
             'model' => Facility::class,
-            'label' => 'Fasilitas (About Us)',
+            'label' => 'Fasilitas Sekolah',
+            'label_field' => 'title',
+            'has_status' => true,
+            'has_sort' => true,
+            'image_field' => 'image_path',
+            'fields' => [
+                ['name' => 'title', 'type' => 'text', 'rules' => ['required', 'string', 'max:120']],
+                ['name' => 'description', 'type' => 'textarea', 'label' => 'Deskripsi Singkat (kartu)', 'rules' => ['required', 'string', 'max:500']],
+                ['name' => 'detail', 'type' => 'textarea', 'label' => 'Penjelasan Lengkap (halaman detail)', 'rules' => ['nullable', 'string', 'max:2000']],
+            ],
+        ],
+
+        'extracurriculars' => [
+            'model' => Extracurricular::class,
+            'label' => 'Ekstrakurikuler (About Us)',
+            'label_field' => 'title',
+            'has_status' => true,
+            'has_sort' => true,
+            'image_field' => 'image_path',
+            'fields' => [
+                ['name' => 'title', 'type' => 'text', 'rules' => ['required', 'string', 'max:120']],
+                ['name' => 'description', 'type' => 'textarea', 'rules' => ['required', 'string', 'max:500']],
+            ],
+        ],
+
+        'organization-members' => [
+            'model' => OrganizationMember::class,
+            'label' => 'Pengurus (Struktur Organisasi)',
+            'label_field' => 'name',
+            'has_status' => true,
+            'has_sort' => true,
+            'image_field' => null,
+            'fields' => [
+                ['name' => 'position', 'type' => 'text', 'label' => 'Jabatan', 'rules' => ['required', 'string', 'max:120']],
+                ['name' => 'name', 'type' => 'text', 'label' => 'Nama', 'rules' => ['required', 'string', 'max:120']],
+            ],
+        ],
+
+        'programs' => [
+            'model' => Program::class,
+            'label' => 'Program Pendampingan Tumbuh Kembang',
+            'label_field' => 'title',
+            'has_status' => true,
+            'has_sort' => true,
+            'image_field' => 'image_path',
+            'fields' => [
+                ['name' => 'title', 'type' => 'text', 'rules' => ['required', 'string', 'max:120']],
+                ['name' => 'description', 'type' => 'textarea', 'label' => 'Ringkasan Program', 'rules' => ['required', 'string', 'max:1500']],
+                ['name' => 'body', 'type' => 'richtext', 'label' => 'Deskripsi Lengkap (halaman detail)', 'rules' => ['required', 'string', 'max:20000']],
+            ],
+        ],
+
+        'daycare-steps' => [
+            'model' => DaycareStep::class,
+            'label' => 'Alur Pendaftaran Daycare',
             'label_field' => 'title',
             'has_status' => true,
             'has_sort' => true,
@@ -112,6 +170,8 @@ return [
             'fields' => [
                 ['name' => 'name', 'type' => 'text', 'rules' => ['required', 'string', 'max:120']],
                 ['name' => 'role', 'type' => 'text', 'rules' => ['required', 'string', 'max:120']],
+                ['name' => 'joined_year', 'type' => 'text', 'label' => 'Mulai Bergabung (Tahun)', 'rules' => ['nullable', 'digits:4']],
+                ['name' => 'bio', 'type' => 'textarea', 'label' => 'Bio / Profil Singkat', 'rules' => ['nullable', 'string', 'max:2000']],
                 // No 'initials' field here on purpose — it's only a fallback
                 // avatar for when no photo is set, auto-derived from name
                 // (StaffMember::booted()). The photo upload control itself
@@ -122,6 +182,14 @@ return [
                     'child_fields' => [
                         ['name' => 'degree', 'type' => 'text', 'label' => 'Jenjang / Gelar', 'rules' => ['required', 'string', 'max:150']],
                         ['name' => 'institution', 'type' => 'text', 'label' => 'Institusi', 'rules' => ['required', 'string', 'max:150']],
+                        ['name' => 'year', 'type' => 'text', 'label' => 'Tahun', 'rules' => ['nullable', 'string', 'max:20']],
+                    ],
+                ],
+                [
+                    'name' => 'trainings', 'type' => 'repeater', 'label' => 'Pelatihan yang Pernah Diikuti',
+                    'relation' => 'trainings',
+                    'child_fields' => [
+                        ['name' => 'name', 'type' => 'text', 'label' => 'Nama Pelatihan', 'rules' => ['required', 'string', 'max:200']],
                         ['name' => 'year', 'type' => 'text', 'label' => 'Tahun', 'rules' => ['nullable', 'string', 'max:20']],
                     ],
                 ],
@@ -150,9 +218,14 @@ return [
             'image_field' => 'image_path',
             'fields' => [
                 ['name' => 'caption', 'type' => 'text', 'rules' => ['required', 'string', 'max:150']],
+                ['name' => 'description', 'type' => 'richtext', 'label' => 'Deskripsi Detail (halaman foto)', 'rules' => ['nullable', 'string', 'max:20000']],
                 [
                     'name' => 'gallery_category_id', 'type' => 'select', 'rules' => ['nullable', 'exists:gallery_categories,id'],
                     'options_using' => [GalleryCategory::class, 'selectOptions'],
+                ],
+                [
+                    'name' => 'program_id', 'type' => 'select', 'label' => 'Program Terkait', 'rules' => ['nullable', 'exists:programs,id'],
+                    'options_using' => [Program::class, 'selectOptions'],
                 ],
                 ['name' => 'is_home_activity', 'type' => 'boolean', 'label' => 'Tampilkan di Kartu Kegiatan Home', 'rules' => ['sometimes', 'boolean']],
             ],

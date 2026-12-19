@@ -17,6 +17,8 @@
       <ul class="space-y-2 text-sm text-sand-100/70">
         <li><a href="{{ route('home') }}" class="hover:text-sand-50">Home</a></li>
         <li><a href="{{ route('about') }}" class="hover:text-sand-50">About Us</a></li>
+        <li><a href="{{ route('program') }}" class="hover:text-sand-50">Program</a></li>
+        <li><a href="{{ route('daycare') }}" class="hover:text-sand-50">Daycare</a></li>
         <li><a href="{{ route('gallery') }}" class="hover:text-sand-50">Gallery</a></li>
         <li><a href="{{ route('artikel.index') }}" class="hover:text-sand-50">Artikel</a></li>
       </ul>
@@ -28,7 +30,16 @@
           <li>{{ $settings->address }}</li>
         @endif
         @if ($settings->phone)
-          <li>{{ $settings->phone }}</li>
+          <li>{{ $settings->phone }}@if ($settings->phone_name) ({{ $settings->phone_name }})@endif</li>
+        @endif
+        @if ($settings->phone_secondary)
+          <li>{{ $settings->phone_secondary }}@if ($settings->phone_secondary_name) ({{ $settings->phone_secondary_name }})@endif</li>
+        @endif
+        @if ($settings->email)
+          <li><a href="mailto:{{ $settings->email }}" class="hover:text-sand-50">{{ $settings->email }}</a></li>
+        @endif
+        @if ($settings->operational_hours)
+          <li>Jam operasional: {{ $settings->operational_hours }}</li>
         @endif
         @if ($settings->instagram_url)
           <li><a href="{{ $settings->instagram_url }}" target="_blank" rel="noopener" class="hover:text-sand-50">{{ $settings->instagram_handle }}</a></li>

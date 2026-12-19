@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable(['title', 'description', 'sort_order', 'status'])]
+#[Fillable(['title', 'description', 'image_path', 'detail', 'sort_order', 'status'])]
 class Facility extends Model
 {
     /** @use HasFactory<FacilityFactory> */

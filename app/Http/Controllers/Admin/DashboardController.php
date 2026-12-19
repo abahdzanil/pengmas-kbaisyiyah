@@ -21,7 +21,7 @@ use Illuminate\View\View;
 class DashboardController extends Controller
 {
     /** Public-facing pages currently live on the site. */
-    private const ACTIVE_PAGES = 7; // Home, About, Struktur Organisasi, SDM, Gallery, Artikel, Contact
+    private const ACTIVE_PAGES = 9; // Home, About, Struktur Organisasi, SDM, Program, Daycare, Gallery, Artikel, Contact
 
     public function index(): View
     {

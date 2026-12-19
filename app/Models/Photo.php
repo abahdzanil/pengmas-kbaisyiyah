@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable(['gallery_category_id', 'image_path', 'caption', 'sort_order', 'status', 'is_home_activity'])]
+#[Fillable(['gallery_category_id', 'program_id', 'image_path', 'caption', 'description', 'sort_order', 'status', 'is_home_activity'])]
 class Photo extends Model
 {
     /** @use HasFactory<PhotoFactory> */
@@ -17,6 +17,11 @@ class Photo extends Model
     public function category()
     {
         return $this->belongsTo(GalleryCategory::class, 'gallery_category_id');
+    }
+
+    public function program()
+    {
+        return $this->belongsTo(Program::class);
     }
 
     public function scopePublished($query)

@@ -32,6 +32,7 @@
           data-category="{{ $photo->category?->slug }}"
           data-lightbox-src="{{ asset('storage/'.$photo->image_path) }}"
           data-lightbox-caption="{{ $photo->caption }}"
+          data-lightbox-detail-url="{{ route('gallery.show', $photo) }}"
           aria-label="Lihat foto: {{ $photo->caption }}">
           <img src="{{ asset('storage/'.$photo->image_path) }}" alt="{{ $photo->caption }}"
             class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
@@ -43,7 +44,16 @@
     </div>
 
     @if ($photos->isEmpty())
-      <p class="text-sm text-ink/50">Belum ada foto kegiatan yang ditambahkan.</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+        @foreach ($categories as $category)
+          <div class="aspect-square border border-dashed border-sand-400 bg-gradient-to-br from-sand-100 to-forest-50 flex flex-col items-center justify-center gap-3 text-forest-700 text-center px-5">
+            <x-icon name="camera" :size="28" :stroke-width="'1.4'" />
+            <span class="text-[11px] font-semibold uppercase tracking-[0.12em]">Placeholder Foto</span>
+            <span class="text-xs text-ink/60">{{ $category->name }}</span>
+          </div>
+        @endforeach
+      </div>
+      <p class="text-xs text-ink/50 mt-4">Placeholder ini hanya untuk pratinjau lokal. Unggah foto kegiatan asli melalui dashboard admin.</p>
     @endif
 
     {{-- Lightbox: dibuka saat kartu galeri diklik (lihat public/js/app.js) --}}
@@ -55,6 +65,11 @@
         <figure class="max-w-4xl w-full">
           <img data-lightbox-image src="" alt="" class="w-full max-h-[75vh] object-contain bg-ink/40">
           <figcaption data-lightbox-text class="mt-4 text-center text-sm text-sand-50"></figcaption>
+          <div class="mt-5 text-center">
+            <a data-lightbox-detail href="#" class="inline-flex items-center gap-2 bg-sand-50 text-forest-800 hover:bg-white text-xs font-semibold uppercase tracking-wide px-5 py-3 transition-colors">
+              Baca Detail Kegiatan <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
         </figure>
       </div>
     </div>

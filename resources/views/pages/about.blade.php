@@ -36,6 +36,27 @@
   </div>
 </section>
 
+<section class="pb-20 border-b border-sand-200">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="border border-sand-300 bg-white p-6">
+      <p class="text-[11px] font-semibold uppercase tracking-wide text-sand-600 mb-2">Berdiri</p>
+      <x-ecms.text section="about" key="established_at" tag="p" class="font-bold text-forest-800" />
+    </div>
+    <div class="border border-sand-300 bg-white p-6">
+      <p class="text-[11px] font-semibold uppercase tracking-wide text-sand-600 mb-2">NPSN</p>
+      <x-ecms.text section="about" key="npsn" tag="p" class="font-bold text-forest-800" />
+    </div>
+    <div class="border border-sand-300 bg-white p-6">
+      <p class="text-[11px] font-semibold uppercase tracking-wide text-sand-600 mb-2">Akreditasi</p>
+      <x-ecms.text section="about" key="accreditation" tag="p" class="font-bold text-forest-800" />
+    </div>
+    <div class="border border-sand-300 bg-white p-6">
+      <p class="text-[11px] font-semibold uppercase tracking-wide text-sand-600 mb-2">Konsep</p>
+      <x-ecms.text section="about" key="school_concept" tag="p" class="font-bold text-forest-800" />
+    </div>
+  </div>
+</section>
+
 <!-- ============ ASPEK PERKEMBANGAN ============ -->
 <section class="py-24 border-b border-sand-200 bg-forest-800 text-sand-50">
   <div class="max-w-6xl mx-auto px-6 lg:px-8">
@@ -63,9 +84,43 @@
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-sand-200 border border-sand-200">
       @foreach ($facilities as $facility)
-        <div class="bg-sand-50 p-7">
-          <h3 class="font-bold text-forest-800 mb-2 text-sm">{{ $facility->title }}</h3>
-          <p class="text-xs leading-relaxed text-ink/65">{{ $facility->description }}</p>
+        <a href="{{ route('facilities.show', $facility) }}" class="block bg-sand-50 text-left hover:bg-white transition-colors">
+          @if ($facility->image_path)
+            <img src="{{ asset('storage/'.$facility->image_path) }}" alt="{{ $facility->title }}" class="w-full aspect-video object-cover">
+          @endif
+          <div class="p-7">
+            <h3 class="font-bold text-forest-800 mb-2 text-sm">{{ $facility->title }}</h3>
+            <p class="text-xs leading-relaxed text-ink/65">{{ $facility->description }}</p>
+            <span class="inline-block mt-4 text-[11px] font-semibold uppercase tracking-wide text-forest-700">Lihat Detail →</span>
+          </div>
+        </a>
+      @endforeach
+    </div>
+  </div>
+</section>
+
+<!-- ============ EKSTRAKURIKULER ============ -->
+<section class="py-24 border-b border-sand-200 bg-sand-100/60">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8">
+    <div class="max-w-2xl mb-14">
+      <x-ecms.text section="about" key="ekskul_eyebrow" tag="p" class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mb-4" />
+      <x-ecms.text section="about" key="ekskul_title" tag="h2" class="font-extrabold text-2xl sm:text-3xl text-forest-800" />
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      @foreach ($extracurriculars as $eksul)
+        <div class="border border-sand-300 bg-white">
+          @if ($eksul->image_path)
+            <img src="{{ asset('storage/'.$eksul->image_path) }}" alt="{{ $eksul->title }}" class="w-full aspect-video object-cover">
+          @else
+            <div class="w-full aspect-video bg-gradient-to-br from-forest-100 to-sand-200 flex flex-col items-center justify-center gap-3 text-forest-700" aria-label="Placeholder foto ekstrakurikuler">
+              <x-icon name="camera" :size="30" :stroke-width="'1.4'" />
+              <span class="text-[11px] font-semibold uppercase tracking-[0.14em]">Placeholder Foto Kegiatan</span>
+            </div>
+          @endif
+          <div class="p-7">
+            <h3 class="font-bold text-forest-800 mb-2">{{ $eksul->title }}</h3>
+            <p class="text-sm leading-relaxed text-ink/70">{{ $eksul->description }}</p>
+          </div>
         </div>
       @endforeach
     </div>

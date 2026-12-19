@@ -29,6 +29,8 @@
         </div>
       </div>
 
+      <a href="{{ route('program') }}" class="{{ request()->routeIs('program') ? 'text-forest-500' : 'text-forest-800 hover:text-forest-500 transition-colors' }}">Program</a>
+      <a href="{{ route('daycare') }}" class="{{ request()->routeIs('daycare') ? 'text-forest-500' : 'text-forest-800 hover:text-forest-500 transition-colors' }}">Daycare</a>
       <a href="{{ route('gallery') }}" class="{{ request()->routeIs('gallery') ? 'text-forest-500' : 'text-forest-800 hover:text-forest-500 transition-colors' }}">Gallery</a>
       <a href="{{ route('artikel.index') }}" class="{{ request()->routeIs('artikel.*') ? 'text-forest-500' : 'text-forest-800 hover:text-forest-500 transition-colors' }}">Artikel</a>
     </nav>
@@ -59,6 +61,8 @@
         </div>
       </div>
 
+      <a href="{{ route('program') }}" class="py-3 border-b border-sand-200">Program</a>
+      <a href="{{ route('daycare') }}" class="py-3 border-b border-sand-200">Daycare</a>
       <a href="{{ route('gallery') }}" class="py-3 border-b border-sand-200">Gallery</a>
       <a href="{{ route('artikel.index') }}" class="py-3">Artikel</a>
     </nav>

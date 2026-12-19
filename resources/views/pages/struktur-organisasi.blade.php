@@ -27,6 +27,18 @@
       </x-ecms.image>
     </div>
     <x-ecms.text section="struktur_organisasi" key="image_caption" tag="p" class="text-xs text-ink/50 mt-4" />
+
+    @if ($members->isNotEmpty())
+      <x-ecms.text section="struktur_organisasi" key="members_title" tag="h2" class="font-extrabold text-2xl sm:text-3xl text-forest-800 mt-16 mb-8" />
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        @foreach ($members as $member)
+          <div class="border border-sand-300 bg-white p-6">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-sand-600 mb-2">{{ $member->position }}</p>
+            <p class="font-bold text-forest-800">{{ $member->name }}</p>
+          </div>
+        @endforeach
+      </div>
+    @endif
   </div>
 </section>
 

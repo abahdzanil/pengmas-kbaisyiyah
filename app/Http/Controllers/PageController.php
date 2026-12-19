@@ -2,12 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DaycareStep;
 use App\Models\DevelopmentAspect;
+use App\Models\Extracurricular;
 use App\Models\Facility;
 use App\Models\Feature;
 use App\Models\GalleryCategory;
 use App\Models\MissionPoint;
+use App\Models\OrganizationMember;
 use App\Models\Photo;
+use App\Models\Program;
 use App\Models\StaffMember;
 use App\Models\Testimonial;
 use Illuminate\View\View;
@@ -18,9 +22,11 @@ class PageController extends Controller
     {
         return view('pages.home', [
             'features' => Feature::published()->ordered()->get(),
+            'facilities' => Facility::published()->ordered()->get(),
             'latestPhotos' => Photo::published()->ordered()->whereNotNull('image_path')->take(4)->get(),
             'activityPhoto' => $this->activityCardPhoto(),
             'testimonials' => Testimonial::published()->ordered()->get(),
+            'programs' => Program::published()->ordered()->take(3)->get(),
         ]);
     }
 
@@ -66,12 +72,22 @@ class PageController extends Controller
             'missionPoints' => MissionPoint::published()->ordered()->get(),
             'developmentAspects' => DevelopmentAspect::published()->ordered()->get(),
             'facilities' => Facility::published()->ordered()->get(),
+            'extracurriculars' => Extracurricular::published()->ordered()->get(),
         ]);
+    }
+
+    public function facilityShow(Facility $facility): View
+    {
+        abort_unless($facility->status === 'published', 404);
+
+        return view('pages.facility-show', compact('facility'));
     }
 
     public function strukturOrganisasi(): View
     {
-        return view('pages.struktur-organisasi');
+        return view('pages.struktur-organisasi', [
+            'members' => OrganizationMember::published()->ordered()->get(),
+        ]);
     }
 
     public function sdm(): View
@@ -86,7 +102,38 @@ class PageController extends Controller
         abort_unless($staff->status === 'published', 404);
 
         return view('pages.sdm-show', [
-            'member' => $staff->load('educationHistories'),
+            'member' => $staff->load(['educationHistories', 'trainings']),
+        ]);
+    }
+
+    public function program(): View
+    {
+        return view('pages.program', [
+            'programs' => Program::published()->ordered()->get(),
+        ]);
+    }
+
+    public function programShow(Program $program): View
+    {
+        abort_unless($program->status === 'published', 404);
+
+        return view('pages.program-show', [
+            'program' => $program->load(['photos' => fn ($query) => $query
+                ->published()
+                ->whereNotNull('image_path')
+                ->ordered()]),
+            'relatedPrograms' => Program::published()
+                ->ordered()
+                ->whereKeyNot($program->id)
+                ->take(3)
+                ->get(),
+        ]);
+    }
+
+    public function daycare(): View
+    {
+        return view('pages.daycare', [
+            'steps' => DaycareStep::published()->ordered()->get(),
         ]);
     }
 
@@ -95,6 +142,22 @@ class PageController extends Controller
         return view('pages.gallery', [
             'categories' => GalleryCategory::query()->ordered()->get(),
             'photos' => Photo::published()->ordered()->whereNotNull('image_path')->get(),
+        ]);
+    }
+
+    public function galleryShow(Photo $photo): View
+    {
+        abort_unless($photo->status === 'published' && filled($photo->image_path), 404);
+
+        return view('pages.gallery-show', [
+            'photo' => $photo->load('category'),
+            'relatedPhotos' => Photo::published()
+                ->whereNotNull('image_path')
+                ->whereKeyNot($photo->id)
+                ->when($photo->gallery_category_id, fn ($query) => $query->where('gallery_category_id', $photo->gallery_category_id))
+                ->ordered()
+                ->take(4)
+                ->get(),
         ]);
     }
 }

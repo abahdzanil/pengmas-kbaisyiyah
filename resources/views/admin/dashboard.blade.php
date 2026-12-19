@@ -32,6 +32,8 @@
             'about' => 'Kelola About Us',
             'struktur' => 'Kelola Struktur Organisasi',
             'sdm' => 'Kelola Guru',
+            'program' => 'Kelola Program',
+            'daycare' => 'Kelola Daycare',
             'gallery' => 'Kelola Gallery',
             'artikel' => 'Kelola Artikel',
             'contact' => 'Kelola Contact',
@@ -167,6 +169,13 @@
           <x-admin.field section="about" key="sejarah_paragraf_1" label="Sejarah — Paragraf 1" type="richtext" />
           <x-admin.field section="about" key="sejarah_paragraf_2" label="Sejarah — Paragraf 2" type="richtext" />
           <x-admin.field section="about" key="sejarah_paragraf_3" label="Sejarah — Paragraf 3" type="richtext" />
+          <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 pt-3">Identitas Sekolah</p>
+          <div class="grid sm:grid-cols-2 gap-6">
+            <x-admin.field section="about" key="established_at" label="Tanggal Berdiri" />
+            <x-admin.field section="about" key="npsn" label="NPSN" />
+            <x-admin.field section="about" key="accreditation" label="Akreditasi" />
+            <x-admin.field section="about" key="school_concept" label="Konsep Sekolah" />
+          </div>
           <x-admin.field section="about" key="perkembangan_eyebrow" label="Aspek Perkembangan — Label Kecil" />
           <x-admin.field section="about" key="perkembangan_title" label="Aspek Perkembangan — Judul" />
           <x-admin.field section="about" key="fasilitas_eyebrow" label="Fasilitas — Label Kecil" />
@@ -200,6 +209,10 @@
             <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mb-4">Fasilitas</p>
             <x-admin.collection-manager resource="facilities" />
           </div>
+          <div>
+            <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mb-4">Ekstrakurikuler</p>
+            <x-admin.collection-manager resource="extracurriculars" />
+          </div>
         </div>
       </section>
 
@@ -211,9 +224,15 @@
           <x-admin.field section="struktur_organisasi" key="intro_text" label="Teks Pengantar" type="richtext" />
           <x-admin.field section="struktur_organisasi" key="struktur_image" label="Gambar Bagan Struktur" type="image" />
           <x-admin.field section="struktur_organisasi" key="image_caption" label="Keterangan Gambar" />
+          <x-admin.field section="struktur_organisasi" key="members_title" label="Judul Daftar Pengurus" />
           <button type="button" data-save-panel class="inline-flex items-center gap-2 bg-forest-700 hover:bg-forest-800 text-sand-50 text-sm font-semibold uppercase tracking-wide px-7 py-3.5 rounded-sm transition-colors">
             Simpan Perubahan
           </button>
+        </div>
+
+        <div class="mt-10">
+          <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mb-4">Susunan Pengurus</p>
+          <x-admin.collection-manager resource="organization-members" />
         </div>
       </section>
 
@@ -231,6 +250,34 @@
         <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mb-4">Staf &amp; Tenaga Pendidik</p>
         <p class="text-xs text-ink/50 mb-4">Riwayat pendidikan diisi langsung di dalam form tambah/ubah staf di bawah.</p>
         <x-admin.collection-manager resource="staff" />
+      </section>
+
+      <!-- ===== PANEL: KELOLA PROGRAM ===== -->
+      <section class="dash-panel hidden" data-panel="program">
+        <p class="text-sm text-ink/60 mb-8">Kelola program pendampingan tumbuh kembang, deskripsi, dan foto kegiatan.</p>
+        <div class="border border-sand-300 bg-white p-6 sm:p-8 max-w-3xl space-y-6 mb-10">
+          <x-admin.field section="program" key="page_title" label="Judul Halaman" />
+          <x-admin.field section="program" key="intro_text" label="Teks Pengantar" type="richtext" />
+          <x-admin.field section="program" key="advantage_title" label="Judul Keunggulan" />
+          <x-admin.field section="program" key="advantage_body" label="Deskripsi Keunggulan" type="richtext" />
+          <button type="button" data-save-panel class="inline-flex items-center gap-2 bg-forest-700 hover:bg-forest-800 text-sand-50 text-sm font-semibold uppercase tracking-wide px-7 py-3.5 rounded-sm transition-colors">Simpan Perubahan</button>
+        </div>
+        <x-admin.collection-manager resource="programs" />
+      </section>
+
+      <!-- ===== PANEL: KELOLA DAYCARE ===== -->
+      <section class="dash-panel hidden" data-panel="daycare">
+        <p class="text-sm text-ink/60 mb-8">Kelola informasi layanan daycare dan alur pendaftarannya.</p>
+        <div class="border border-sand-300 bg-white p-6 sm:p-8 max-w-3xl space-y-6 mb-10">
+          <x-admin.field section="daycare" key="page_title" label="Judul Halaman" />
+          <x-admin.field section="daycare" key="intro_text" label="Teks Pengantar" type="richtext" />
+          <x-admin.field section="daycare" key="about_title" label="Judul Informasi Daycare" />
+          <x-admin.field section="daycare" key="about_body" label="Penjelasan Layanan Daycare" type="richtext" />
+          <x-admin.field section="daycare" key="registration_title" label="Judul Pendaftaran" />
+          <x-admin.field section="daycare" key="registration_body" label="Penjelasan Pendaftaran" type="richtext" />
+          <button type="button" data-save-panel class="inline-flex items-center gap-2 bg-forest-700 hover:bg-forest-800 text-sand-50 text-sm font-semibold uppercase tracking-wide px-7 py-3.5 rounded-sm transition-colors">Simpan Perubahan</button>
+        </div>
+        <x-admin.collection-manager resource="daycare-steps" />
       </section>
 
       <!-- ===== PANEL: KELOLA GALLERY ===== -->
@@ -331,9 +378,23 @@
               <input type="text" name="phone" value="{{ $settings->phone }}" class="w-full border border-sand-300 bg-sand-50 px-4 py-3 text-sm">
             </div>
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wide text-forest-800 mb-2">Email</label>
-              <input type="email" name="email" value="{{ $settings->email }}" class="w-full border border-sand-300 bg-sand-50 px-4 py-3 text-sm">
+              <label class="block text-xs font-semibold uppercase tracking-wide text-forest-800 mb-2">Nama Pemilik Nomor</label>
+              <input type="text" name="phone_name" value="{{ $settings->phone_name }}" placeholder="Contoh: Bu Luluk" class="w-full border border-sand-300 bg-sand-50 px-4 py-3 text-sm">
             </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wide text-forest-800 mb-2">Nomor Telepon Alternatif</label>
+              <input type="text" name="phone_secondary" value="{{ $settings->phone_secondary }}" class="w-full border border-sand-300 bg-sand-50 px-4 py-3 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wide text-forest-800 mb-2">Nama Pemilik Nomor Alternatif</label>
+              <input type="text" name="phone_secondary_name" value="{{ $settings->phone_secondary_name }}" class="w-full border border-sand-300 bg-sand-50 px-4 py-3 text-sm">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-forest-800 mb-2">Email</label>
+            <input type="email" name="email" value="{{ $settings->email }}" class="w-full border border-sand-300 bg-sand-50 px-4 py-3 text-sm">
           </div>
           <div class="grid sm:grid-cols-2 gap-6">
             <div>

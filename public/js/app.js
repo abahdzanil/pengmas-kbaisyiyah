@@ -110,6 +110,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (lightbox) {
     var lightboxImage = lightbox.querySelector('[data-lightbox-image]');
     var lightboxText = lightbox.querySelector('[data-lightbox-text]');
+    var lightboxDetail = lightbox.querySelector('[data-lightbox-detail]');
     var lastFocused = null;
 
     function openLightbox(card) {
@@ -117,6 +118,7 @@ document.addEventListener('DOMContentLoaded', function () {
       lightboxImage.src = card.getAttribute('data-lightbox-src');
       lightboxImage.alt = card.getAttribute('data-lightbox-caption') || '';
       lightboxText.textContent = card.getAttribute('data-lightbox-caption') || '';
+      lightboxDetail.href = card.getAttribute('data-lightbox-detail-url') || '#';
       lightbox.classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
       lightbox.querySelector('[data-lightbox-close]').focus();

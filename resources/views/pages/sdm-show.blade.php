@@ -22,6 +22,9 @@
       <div class="text-center sm:text-left">
         <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mb-2">{{ $member->role }}</p>
         <h1 class="font-extrabold text-3xl sm:text-5xl text-forest-800">{{ $member->name }}</h1>
+        @if ($member->joined_year)
+          <p class="text-sm text-ink/60 mt-3">Bergabung di KB sejak tahun {{ $member->joined_year }}</p>
+        @endif
       </div>
     </div>
   </div>
@@ -29,6 +32,11 @@
 
 <section class="py-16">
   <div class="max-w-4xl mx-auto px-6 lg:px-8">
+    @if ($member->bio)
+      <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mb-6">Profil</p>
+      <p class="text-[15px] leading-relaxed text-ink/75 whitespace-pre-line mb-14">{{ $member->bio }}</p>
+    @endif
+
     <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mb-6">Riwayat Pendidikan</p>
 
     @if ($member->educationHistories->isNotEmpty())
@@ -37,7 +45,11 @@
           <div class="p-6">
             <p class="font-bold text-forest-800 text-sm">{{ $education->degree }}</p>
             <p class="text-sm text-ink/60 mt-1">
-              {{ $education->institution }}
+              @if ($education->institution === 'Tidak tercantum dalam dokumen sumber')
+                Institusi tidak tercantum dalam dokumen sumber
+              @else
+                {{ $education->institution }}
+              @endif
               @if ($education->year)
                 <span class="text-ink/40">&middot; {{ $education->year }}</span>
               @endif
@@ -47,6 +59,21 @@
       </div>
     @else
       <p class="text-sm text-ink/50">Riwayat pendidikan belum tersedia.</p>
+    @endif
+
+    <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mt-14 mb-6">Pelatihan yang Pernah Diikuti</p>
+    @if ($member->trainings->isNotEmpty())
+      <div class="border border-sand-300 bg-white divide-y divide-sand-200">
+        @foreach ($member->trainings as $training)
+          <div class="p-6">
+            <p class="font-bold text-forest-800 text-sm">{{ $training->name }}
+              @if ($training->year)<span class="font-normal text-ink/40">&middot; {{ $training->year }}</span>@endif
+            </p>
+          </div>
+        @endforeach
+      </div>
+    @else
+      <p class="text-sm text-ink/50">Data pelatihan belum tersedia.</p>
     @endif
 
     <a href="{{ route('about.sdm') }}" class="inline-flex items-center gap-2 mt-12 text-forest-700 hover:text-forest-500 text-sm font-semibold uppercase tracking-wide">
