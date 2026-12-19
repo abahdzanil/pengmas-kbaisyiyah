@@ -23,6 +23,7 @@ class OfficialKbAisyiyahDataSeeder extends Seeder
     {
         $this->seedSiteProfile();
         $this->seedPageContent();
+        $this->seedDaycareContent();
         $this->seedMission();
         $this->seedFacilities();
         $this->seedOrganization();
@@ -123,6 +124,18 @@ class OfficialKbAisyiyahDataSeeder extends Seeder
                 'video_title' => ["Mengenal KB 'Aisyiyah 2 Dau", 'text'],
             ]);
         }
+    }
+
+    private function seedDaycareContent(): void
+    {
+        $this->putSection('daycare', [
+            'page_title' => ['Daycare After School', 'text'],
+            'intro_text' => ["KB 'Aisyiyah 2 Dau menyediakan layanan daycare after school sebagaimana tercantum dalam dokumen profil sekolah.", 'richtext'],
+            'about_title' => ['Tentang Layanan Daycare', 'text'],
+            'about_body' => ['Dokumen yang dibagikan menyebut adanya layanan daycare after school, tetapi belum menjelaskan jadwal, rentang usia khusus, atau kegiatan hariannya. Orang tua dapat menghubungi sekolah untuk memperoleh keterangan terbaru.', 'richtext'],
+            'registration_title' => ['Informasi Pendaftaran Daycare', 'text'],
+            'registration_body' => ['Dokumen sumber belum merinci syarat, biaya, ketersediaan tempat, maupun langkah pendaftaran daycare. Silakan hubungi sekolah untuk menanyakan informasi tersebut.', 'richtext'],
+        ]);
     }
 
     private function seedMission(): void

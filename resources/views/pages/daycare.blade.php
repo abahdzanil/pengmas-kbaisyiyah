@@ -13,9 +13,6 @@
   <div class="max-w-3xl mx-auto px-6 lg:px-8">
     <x-ecms.text section="daycare" key="about_title" tag="h2" class="font-extrabold text-2xl sm:text-3xl text-forest-800 mb-5" />
     <x-ecms.richtext section="daycare" key="about_body" tag="p" class="text-[15px] leading-relaxed text-ink/75 mb-5" />
-    @if ($settings->operational_hours)
-      <p class="text-sm text-ink/60">Jam operasional: <span class="font-semibold text-forest-800">{{ $settings->operational_hours }}</span></p>
-    @endif
   </div>
 </section>
 
@@ -25,15 +22,17 @@
       <x-ecms.text section="daycare" key="registration_title" tag="h2" class="font-extrabold text-2xl sm:text-3xl text-forest-800 mb-4" />
       <x-ecms.richtext section="daycare" key="registration_body" tag="p" class="text-[15px] leading-relaxed text-ink/70" />
     </div>
-    <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      @foreach ($steps as $step)
-        <li class="border border-sand-300 bg-white p-7">
-          <span class="inline-flex w-9 h-9 rounded-full bg-forest-700 text-sand-50 text-sm font-bold items-center justify-center mb-4">{{ $loop->iteration }}</span>
-          <h3 class="font-bold text-forest-800 mb-2">{{ $step->title }}</h3>
-          <p class="text-sm leading-relaxed text-ink/70">{{ $step->description }}</p>
-        </li>
-      @endforeach
-    </ol>
+    @if ($steps->isNotEmpty())
+      <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        @foreach ($steps as $step)
+          <li class="border border-sand-300 bg-white p-7">
+            <span class="inline-flex w-9 h-9 rounded-full bg-forest-700 text-sand-50 text-sm font-bold items-center justify-center mb-4">{{ $loop->iteration }}</span>
+            <h3 class="font-bold text-forest-800 mb-2">{{ $step->title }}</h3>
+            <p class="text-sm leading-relaxed text-ink/70">{{ $step->description }}</p>
+          </li>
+        @endforeach
+      </ol>
+    @endif
   </div>
 </section>
 
