@@ -27,6 +27,7 @@ class OfficialKbAisyiyahDataSeeder extends Seeder
         $this->call(FacilityRefreshSeeder::class);
         $this->seedOrganization();
         $this->seedStaff();
+        $this->call(RefreshTeacherProfilesSeeder::class);
         $this->seedPrograms();
         $this->seedExtracurriculars();
         $this->seedTestimonials();

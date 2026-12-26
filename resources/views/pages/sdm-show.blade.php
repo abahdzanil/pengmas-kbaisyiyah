@@ -61,10 +61,15 @@
       <p class="text-sm text-ink/50">Riwayat pendidikan belum tersedia.</p>
     @endif
 
+    @php
+      $recognitions = $member->trainings->filter(fn ($item) => str_starts_with($item->name, 'Penghargaan — '));
+      $trainingItems = $member->trainings->reject(fn ($item) => str_starts_with($item->name, 'Penghargaan — '));
+    @endphp
+
     <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mt-14 mb-6">Pelatihan yang Pernah Diikuti</p>
-    @if ($member->trainings->isNotEmpty())
+    @if ($trainingItems->isNotEmpty())
       <div class="border border-sand-300 bg-white divide-y divide-sand-200">
-        @foreach ($member->trainings as $training)
+        @foreach ($trainingItems as $training)
           <div class="p-6">
             <p class="font-bold text-forest-800 text-sm">{{ $training->name }}
               @if ($training->year)<span class="font-normal text-ink/40">&middot; {{ $training->year }}</span>@endif
@@ -74,6 +79,19 @@
       </div>
     @else
       <p class="text-sm text-ink/50">Data pelatihan belum tersedia.</p>
+    @endif
+
+    @if ($recognitions->isNotEmpty())
+      <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mt-14 mb-6">Penghargaan dan Kontribusi</p>
+      <div class="border border-sand-300 bg-white divide-y divide-sand-200">
+        @foreach ($recognitions as $recognition)
+          <div class="p-6">
+            <p class="font-bold text-forest-800 text-sm">{{ \Illuminate\Support\Str::after($recognition->name, 'Penghargaan — ') }}
+              @if ($recognition->year)<span class="font-normal text-ink/40">&middot; {{ $recognition->year }}</span>@endif
+            </p>
+          </div>
+        @endforeach
+      </div>
     @endif
 
     <a href="{{ route('about.sdm') }}" class="inline-flex items-center gap-2 mt-12 text-forest-700 hover:text-forest-500 text-sm font-semibold uppercase tracking-wide">
