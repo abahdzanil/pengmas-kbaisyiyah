@@ -85,7 +85,7 @@
     <div class="border border-sand-300 bg-white p-3 sm:p-4">
       <video src="{{ asset('storage/'.$profileVideo) }}"
         class="w-full aspect-video bg-black object-contain"
-        muted playsinline controls preload="metadata"
+        autoplay muted playsinline controls preload="auto"
         aria-label="{{ ecms('home.video_title', 'Video profil') }}">
         Browser Anda tidak mendukung pemutaran video.
       </video>
@@ -254,6 +254,47 @@
         </a>
       @endforeach
     </div>
+  </div>
+</section>
+
+<!-- ============ BERITA DAN ARTIKEL ============ -->
+<section class="py-24 border-b border-sand-200" aria-labelledby="latest-articles-title">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-6 mb-12">
+      <div class="max-w-xl">
+        <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-sand-600 mb-4">Berita dan Cerita Sekolah</p>
+        <h2 id="latest-articles-title" class="font-extrabold text-3xl sm:text-4xl text-forest-800">Kabar Terbaru KB 'Aisyiyah 2 Dau</h2>
+      </div>
+      <a href="{{ route('artikel.index') }}" class="inline-flex items-center gap-2 border border-forest-700 text-forest-800 hover:bg-forest-700 hover:text-sand-50 text-sm font-semibold uppercase tracking-wide px-6 py-3 rounded-sm transition-colors shrink-0">
+        Lihat Semua Berita
+      </a>
+    </div>
+
+    @if ($latestArticles->isNotEmpty())
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        @foreach ($latestArticles as $article)
+          <a href="{{ route('artikel.show', $article) }}" class="group border border-sand-300 bg-white flex flex-col hover:border-forest-600 transition-colors">
+            <div class="aspect-video overflow-hidden bg-sand-100">
+              @if ($article->cover_image)
+                <img src="{{ asset('storage/'.$article->cover_image) }}" alt="{{ $article->title }}" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">
+              @else
+                <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-forest-100 to-sand-200 text-forest-700">
+                  <x-icon name="book" :size="30" :stroke-width="'1.4'" />
+                </div>
+              @endif
+            </div>
+            <div class="p-6 flex flex-1 flex-col">
+              <p class="text-xs text-ink/45 mb-2">{{ $article->published_at?->translatedFormat('d F Y') }}</p>
+              <h3 class="font-bold text-forest-800 mb-2 group-hover:text-forest-600 transition-colors">{{ $article->title }}</h3>
+              <p class="text-sm leading-relaxed text-ink/65 flex-1">{{ \Illuminate\Support\Str::limit($article->excerpt, 130) }}</p>
+              <span class="inline-flex items-center gap-2 mt-5 text-[11px] font-semibold uppercase tracking-wide text-forest-700">Baca Berita <span aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        @endforeach
+      </div>
+    @else
+      <p class="border border-dashed border-sand-300 bg-white px-8 py-10 text-center text-sm text-ink/60">Belum ada berita yang dipublikasikan.</p>
+    @endif
   </div>
 </section>
 

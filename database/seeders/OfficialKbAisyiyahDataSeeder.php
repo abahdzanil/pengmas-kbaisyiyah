@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\EducationHistory;
 use App\Models\Extracurricular;
-use App\Models\Facility;
 use App\Models\GalleryCategory;
 use App\Models\MissionPoint;
 use App\Models\OrganizationMember;
@@ -25,7 +24,7 @@ class OfficialKbAisyiyahDataSeeder extends Seeder
         $this->seedPageContent();
         $this->seedDaycareContent();
         $this->seedMission();
-        $this->seedFacilities();
+        $this->call(FacilityRefreshSeeder::class);
         $this->seedOrganization();
         $this->seedStaff();
         $this->seedPrograms();
@@ -163,47 +162,6 @@ class OfficialKbAisyiyahDataSeeder extends Seeder
         }
 
         MissionPoint::query()->where('content', 'like', '%Data Dummy%')->update(['status' => 'draft']);
-    }
-
-    private function seedFacilities(): void
-    {
-        $examples = [
-            'Ruang Bermain Indoor', 'Area Bermain Outdoor', 'Ruang Mengaji',
-            'Alat Permainan Edukatif', 'Mushola', 'Toilet Ramah Anak', 'Pojok Baca',
-            'Ruang Makan & Cuci Tangan', 'Lingkungan Sekolah',
-        ];
-        Facility::query()->whereIn('title', $examples)->update(['status' => 'draft']);
-
-        $facilities = [
-            [
-                'title' => 'Saung Belajar',
-                'description' => 'Bangunan semi permanen yang digunakan sebagai tempat belajar.',
-                'image_path' => 'ecms/facilities/saung-belajar.webp',
-                'detail' => 'Dalam proposal rehabilitasi sekolah tahun 2026, saung semi permanen didokumentasikan sebagai tempat belajar. Proposal tersebut menyebut kondisi saung membutuhkan perbaikan. Keterangan ini menggambarkan kondisi saat proposal disusun; dokumen tidak mencantumkan status perbaikan terbaru.',
-            ],
-            [
-                'title' => 'Area Bermain',
-                'description' => 'Area terbuka sekolah dengan atap yang tercatat perlu diperbaiki.',
-                'image_path' => 'ecms/facilities/area-bermain.webp',
-                'detail' => 'Proposal rehabilitasi sekolah tahun 2026 memuat foto kondisi atap area bermain dan mengusulkan perbaikannya. Area ini menjadi bagian dari sarana sekolah alam untuk kegiatan bermain anak. Keterangan kondisi mengikuti proposal saat disusun; status perbaikan terbaru tidak tercantum di dokumen.',
-            ],
-            [
-                'title' => 'Pagar Sekolah',
-                'description' => 'Pagar semi permanen yang berfungsi sebagai pengaman lingkungan sekolah.',
-                'image_path' => 'ecms/facilities/pagar-sekolah.webp',
-                'detail' => 'Proposal rehabilitasi sekolah tahun 2026 mencatat pagar semi permanen sebagai sarana pengaman sekolah yang kondisinya perlu diperbaiki demi mendukung keamanan murid. Foto pada halaman ini berasal dari lampiran proposal. Dokumen tidak mencantumkan status perbaikan terbaru.',
-            ],
-        ];
-
-        foreach ($facilities as $index => $attributes) {
-            $existing = Facility::query()->where('title', $attributes['title'])->first();
-            $attributes['image_path'] = $this->assetPathOrExisting($attributes['image_path'], $existing?->image_path);
-
-            Facility::query()->updateOrCreate(
-                ['title' => $attributes['title']],
-                $attributes + ['sort_order' => $index + 1, 'status' => 'published']
-            );
-        }
     }
 
     private function seedOrganization(): void

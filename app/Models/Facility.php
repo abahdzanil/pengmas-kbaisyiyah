@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable(['title', 'description', 'image_path', 'detail', 'sort_order', 'status'])]
+#[Fillable(['title', 'description', 'image_path', 'detail', 'gallery_images', 'sort_order', 'status'])]
 class Facility extends Model
 {
     /** @use HasFactory<FacilityFactory> */
@@ -22,5 +22,10 @@ class Facility extends Model
     public function scopeOrdered($query)
     {
         return $query->orderBy('sort_order');
+    }
+
+    protected function casts(): array
+    {
+        return ['gallery_images' => 'array'];
     }
 }

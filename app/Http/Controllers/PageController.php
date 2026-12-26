@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Article;
 use App\Models\DaycareStep;
 use App\Models\DevelopmentAspect;
 use App\Models\Extracurricular;
@@ -29,6 +30,7 @@ class PageController extends Controller
             'features' => Feature::published()->ordered()->get(),
             'facilities' => Facility::published()->ordered()->get(),
             'latestPhotos' => Photo::published()->ordered()->whereNotNull('image_path')->take(4)->get(),
+            'latestArticles' => Article::published()->ordered()->take(3)->get(),
             'activityPhoto' => $this->activityCardPhoto(),
             'testimonials' => Testimonial::published()->ordered()->get(),
             'programs' => Program::published()->ordered()->take(3)->get(),

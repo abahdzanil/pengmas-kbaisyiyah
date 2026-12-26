@@ -15,11 +15,21 @@
 
 <section class="py-16">
   <article class="max-w-3xl mx-auto px-6 lg:px-8">
-    @if ($facility->image_path)
-      <figure class="mb-10 border border-sand-300 bg-white p-2">
-        <img src="{{ asset('storage/'.$facility->image_path) }}" alt="{{ $facility->title }} KB 'Aisyiyah 2 Dau" class="w-full max-h-[34rem] object-cover">
-        <figcaption class="px-3 py-2 text-xs text-ink/55">Dokumentasi fasilitas yang dilampirkan dalam proposal sekolah.</figcaption>
-      </figure>
+    @php
+      $facilityImages = collect(array_merge([$facility->image_path], $facility->gallery_images ?? []))
+        ->filter()
+        ->unique()
+        ->values();
+    @endphp
+    @if ($facilityImages->isNotEmpty())
+      <div class="grid sm:grid-cols-2 gap-4 mb-10">
+        @foreach ($facilityImages as $imagePath)
+          <figure class="border border-sand-300 bg-white p-2 {{ $loop->first && $facilityImages->count() === 1 ? 'sm:col-span-2' : '' }}">
+            <img src="{{ asset('storage/'.$imagePath) }}" alt="{{ $facility->title }} KB 'Aisyiyah 2 Dau" class="w-full aspect-[4/3] object-cover">
+            <figcaption class="px-3 py-2 text-xs text-ink/55">Dokumentasi {{ strtolower($facility->title) }} KB 'Aisyiyah 2 Dau.</figcaption>
+          </figure>
+        @endforeach
+      </div>
     @endif
 
     <div class="text-[15px] leading-8 text-ink/80 whitespace-pre-line">{!! nl2br(e($facility->detail ?: $facility->description)) !!}</div>
