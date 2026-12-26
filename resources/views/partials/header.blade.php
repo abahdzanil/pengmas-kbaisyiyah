@@ -4,9 +4,7 @@
 <header class="fixed top-0 inset-x-0 z-50 bg-sand-50/95 backdrop-blur border-b border-sand-200">
   <div class="max-w-6xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between">
     <a href="{{ route('home') }}" class="flex items-center gap-3">
-      <span class="w-10 h-10 rounded-full bg-forest-700 flex items-center justify-center shrink-0">
-        <x-icon name="logo" :size="18" stroke="#f4eee0" />
-      </span>
+      <x-brand-logo class="w-12 h-12 shrink-0" />
       <span class="leading-tight">
         <span class="block font-bold text-[15px] tracking-tight text-forest-800">{{ $settings->site_name }}</span>
         <span class="block text-[11px] uppercase tracking-[0.14em] text-forest-500">{{ $settings->tagline }}</span>

@@ -14,8 +14,8 @@
   <!-- Panel brand -->
   <div class="hidden lg:flex flex-col justify-between bg-forest-800 text-sand-50 p-14">
     <a href="{{ route('home') }}" class="flex items-center gap-3">
-      <span class="w-10 h-10 rounded-full bg-sand-50/10 flex items-center justify-center shrink-0">
-        <x-icon name="logo" :size="18" stroke="#f4eee0" />
+      <span class="w-11 h-11 rounded-full bg-sand-50 flex items-center justify-center shrink-0 p-1">
+        <x-brand-logo class="w-full h-full" />
       </span>
       <span class="leading-tight">
         <span class="block font-bold text-[15px]">KB &apos;Aisyiyah 2 Dau</span>
@@ -42,9 +42,7 @@
     <div class="w-full max-w-sm">
 
       <div class="lg:hidden flex items-center gap-3 mb-12">
-        <span class="w-10 h-10 rounded-full bg-forest-700 flex items-center justify-center shrink-0">
-          <x-icon name="logo" :size="18" stroke="#f4eee0" />
-        </span>
+        <x-brand-logo class="w-11 h-11 shrink-0" />
         <span class="leading-tight">
           <span class="block font-bold text-[15px] text-forest-800">KB &apos;Aisyiyah 2 Dau</span>
           <span class="block text-[11px] uppercase tracking-[0.14em] text-forest-500">Panel Admin</span>

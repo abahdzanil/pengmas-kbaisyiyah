@@ -2,8 +2,8 @@
   <div class="max-w-6xl mx-auto px-6 lg:px-8 py-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
     <div class="lg:col-span-2">
       <div class="flex items-center gap-3 mb-4">
-        <span class="w-9 h-9 rounded-full bg-sand-50/10 flex items-center justify-center shrink-0">
-          <x-icon name="logo" :size="16" stroke="#f4eee0" />
+        <span class="w-10 h-10 rounded-full bg-sand-50 flex items-center justify-center shrink-0 p-1">
+          <x-brand-logo class="w-full h-full" />
         </span>
         <span class="font-bold text-sand-50">{{ $settings->site_name }}</span>
       </div>

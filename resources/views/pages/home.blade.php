@@ -39,7 +39,7 @@
         <div class="border border-sand-300 bg-white p-5">
           <x-ecms.image section="home" key="hero_image" alt="Hero" class="aspect-[4/5] w-full object-cover">
             <div class="aspect-[4/5] bg-forest-100 border border-forest-200 flex flex-col items-center justify-center gap-3 text-center px-6">
-              <x-icon name="logo" :size="30" stroke="#264a34" :stroke-width="'1.4'" />
+              <x-brand-logo class="w-28 h-28" />
               <p class="text-[11px] uppercase tracking-[0.14em] text-forest-700 font-semibold">Ruang Bermain &amp; Belajar</p>
               <p class="text-xs text-forest-600">{{ $settings->site_name ?? "KB 'Aisyiyah 2 Dau" }}</p>
             </div>

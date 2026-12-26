@@ -14,8 +14,8 @@
   <!-- ============ SIDEBAR ============ -->
   <aside id="dashSidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-forest-800 text-sand-50 flex flex-col transition-transform -translate-x-full lg:translate-x-0">
     <div class="h-20 flex items-center gap-3 px-6 border-b border-sand-50/10 shrink-0">
-      <span class="w-9 h-9 rounded-full bg-sand-50/10 flex items-center justify-center shrink-0">
-        <x-icon name="logo" :size="16" stroke="#f4eee0" />
+      <span class="w-10 h-10 rounded-full bg-sand-50 flex items-center justify-center shrink-0 p-1">
+        <x-brand-logo class="w-full h-full" />
       </span>
       <span class="leading-tight">
         <span class="block font-bold text-[14px]">KB &apos;Aisyiyah 2 Dau</span>
