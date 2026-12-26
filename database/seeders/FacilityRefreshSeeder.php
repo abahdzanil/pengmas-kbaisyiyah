@@ -12,6 +12,7 @@ class FacilityRefreshSeeder extends Seeder
     {
         Facility::query()->whereIn('title', [
             'Saung Belajar', 'Area Bermain', 'Pagar Sekolah',
+            'Day Care',
             'Ruang Bermain Indoor', 'Area Bermain Outdoor', 'Ruang Mengaji',
             'Alat Permainan Edukatif', 'Mushola', 'Toilet Ramah Anak', 'Pojok Baca',
             'Ruang Makan & Cuci Tangan', 'Lingkungan Sekolah',
