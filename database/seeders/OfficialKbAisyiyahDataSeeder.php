@@ -22,6 +22,7 @@ class OfficialKbAisyiyahDataSeeder extends Seeder
     {
         $this->seedSiteProfile();
         $this->seedPageContent();
+        $this->call(RefreshOrganizationStructureSeeder::class);
         $this->seedDaycareContent();
         $this->seedMission();
         $this->call(FacilityRefreshSeeder::class);

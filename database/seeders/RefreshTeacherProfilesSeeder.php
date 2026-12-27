@@ -116,5 +116,10 @@ class RefreshTeacherProfilesSeeder extends Seeder
                 }
             });
         }
+
+        StaffMember::query()
+            ->where('name', 'Luluk Supraptinah, S.E')
+            ->whereDoesntHave('trainings')
+            ->update(['status' => 'draft']);
     }
 }
