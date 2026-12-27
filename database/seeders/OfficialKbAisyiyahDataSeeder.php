@@ -30,6 +30,7 @@ class OfficialKbAisyiyahDataSeeder extends Seeder
         $this->seedStaff();
         $this->call(RefreshTeacherProfilesSeeder::class);
         $this->seedPrograms();
+        $this->call(RefreshProgramSavingsSeeder::class);
         $this->seedExtracurriculars();
         $this->seedTestimonials();
         $this->seedGallery();
@@ -275,7 +276,7 @@ class OfficialKbAisyiyahDataSeeder extends Seeder
                 'slug' => 'tabungan-filantropis-lazismu', 'title' => 'Tabungan Filantropis LAZISMU',
                 'description' => 'Program unggulan sekolah yang mengenalkan kegiatan filantropi bersama LAZISMU.',
                 'image_path' => 'ecms/programs/lazismu-1.webp', 'sort_order' => 2,
-                'body' => '<p>Tabungan Filantropis LAZISMU tercantum sebagai salah satu program unggulan KB Aisyiyah 2 Dau. Program ini mengenalkan nilai kepedulian dan berbagi kepada anak melalui kegiatan filantropi.</p><h2>Informasi program</h2><p>Dokumen yang tersedia belum menjelaskan mekanisme tabungan atau penyalurannya. Orang tua dapat menghubungi sekolah untuk memperoleh keterangan pelaksanaan terbaru.</p>',
+                'body' => '<p>Tabungan Filantropis LAZISMU tercantum sebagai salah satu program unggulan KB Aisyiyah 2 Dau. Program ini mengenalkan nilai kepedulian dan berbagi kepada anak melalui kegiatan filantropi.</p><h2>Cara menabung dan bersedekah</h2><p>Ananda diingatkan untuk membawa uang receh untuk belajar bersedekah setiap hari. Di akhir bulan berjalan, uang sedekah diambil oleh pihak LAZISMU.</p>',
             ],
             [
                 'slug' => 'tabungan-sampah', 'title' => 'Program Tabungan Sampah',
