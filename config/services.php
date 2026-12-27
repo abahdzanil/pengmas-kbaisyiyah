@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'instagram' => [
+        'user_id' => env('INSTAGRAM_USER_ID'),
+        'access_token' => env('INSTAGRAM_ACCESS_TOKEN'),
+        'api_version' => env('INSTAGRAM_API_VERSION', 'v27.0'),
+        'sync_limit' => env('INSTAGRAM_SYNC_LIMIT', 10),
+    ],
+
 ];
